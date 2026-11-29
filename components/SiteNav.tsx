@@ -82,6 +82,13 @@ export function SiteNav() {
             </ul>
           )}
         </div>
+        <Link
+          href="/blog"
+          className={linkCls(pathname.startsWith("/blog"))}
+          aria-current={isActive("/blog") ? "page" : undefined}
+        >
+          Blog
+        </Link>
         <Link href="/sobre" className={linkCls(isActive("/sobre"))} aria-current={isActive("/sobre") ? "page" : undefined}>
           Sobre
         </Link>
@@ -125,6 +132,11 @@ export function SiteNav() {
               </li>
             ))}
             <li className="border-t border-sand-200 pt-1">
+              <Link href="/blog" className="block rounded-lg px-3 py-3 font-medium hover:bg-sand-100">
+                Blog
+              </Link>
+            </li>
+            <li>
               <Link href="/sobre" className="block rounded-lg px-3 py-3 font-medium hover:bg-sand-100">
                 Sobre
               </Link>

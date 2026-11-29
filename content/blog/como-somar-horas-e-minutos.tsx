@@ -1,0 +1,85 @@
+import Link from "next/link";
+
+export default function Post() {
+  return (
+    <>
+      <p>
+        Somar horas é uma das contas mais comuns no dia a dia: fechar o cartão de ponto, conferir a jornada da semana,
+        cobrar um serviço por hora. Mesmo assim, é uma das que mais geram erro. O motivo é simples: o tempo não segue a
+        mesma lógica dos números que usamos na calculadora.
+      </p>
+
+      <h2>Por que a calculadora comum erra</h2>
+      <p>
+        A calculadora trabalha em <strong>base 10</strong>: depois do 9 vem o 10. O relógio trabalha em{" "}
+        <strong>base 60</strong>: depois de 59 minutos vem 1 hora. Quando você digita <code>7,20 + 1,50</code>, a
+        calculadora responde <code>8,70</code>, um valor que não existe no relógio.
+      </p>
+      <div className="example">
+        <p>
+          <strong>Exemplo:</strong> 7h20 + 1h50. A calculadora mostra 8,70. O resultado correto é{" "}
+          <strong>9h10</strong>, porque 20 + 50 = 70 minutos, que equivalem a 1 hora e 10 minutos.
+        </p>
+      </div>
+
+      <h2>Método 1: somar horas e minutos separadamente</h2>
+      <ol>
+        <li>Some todas as horas.</li>
+        <li>Some todos os minutos.</li>
+        <li>
+          Se os minutos passarem de 59, divida por 60: o quociente vira horas extras a somar e o resto fica como
+          minutos.
+        </li>
+      </ol>
+      <div className="example">
+        <p>
+          <strong>Semana de trabalho:</strong> 8h12 + 7h48 + 8h30 + 9h05 + 6h55.
+        </p>
+        <p>
+          Horas: 8 + 7 + 8 + 9 + 6 = 38. Minutos: 12 + 48 + 30 + 5 + 55 = 150. Como 150 minutos = 2h30, o total é 38h
+          + 2h30 = <strong>40h30</strong>.
+        </p>
+      </div>
+
+      <h2>Método 2: converter tudo em minutos</h2>
+      <p>
+        É o método mais seguro, e o mesmo usado pelas calculadoras deste site. Multiplique as horas por 60, some os
+        minutos, faça a conta e converta de volta no final.
+      </p>
+      <div className="example">
+        <p>7h20 = 7 × 60 + 20 = 440 min. 1h50 = 1 × 60 + 50 = 110 min.</p>
+        <p>
+          440 + 110 = 550 min. 550 ÷ 60 = 9 com resto 10, ou seja, <strong>9h10</strong>.
+        </p>
+      </div>
+
+      <h2>Como subtrair horas</h2>
+      <p>
+        Na subtração, o cuidado é com o &quot;empréstimo&quot;. Se os minutos de cima forem menores que os de baixo,
+        tire 1 hora e transforme-a em 60 minutos.
+      </p>
+      <div className="example">
+        <p>
+          <strong>8h15 − 3h40:</strong> 15 é menor que 40, então 8h15 vira 7h75. Agora: 7h75 − 3h40 ={" "}
+          <strong>4h35</strong>.
+        </p>
+      </div>
+
+      <h2>Erros mais comuns</h2>
+      <ul>
+        <li>Digitar horas com vírgula na calculadora (7,20 não é 7h20; é 7h12).</li>
+        <li>Esquecer de converter minutos acima de 59 em horas.</li>
+        <li>Na subtração, &quot;emprestar&quot; 100 minutos em vez de 60.</li>
+        <li>Somar intervalos que deveriam ser descontados da jornada.</li>
+      </ul>
+
+      <h2>O jeito mais rápido</h2>
+      <p>
+        Para não fazer a conta à mão, use a <Link href="/">calculadora de horas</Link>: digite os períodos e o
+        resultado aparece em horas e minutos, em hora decimal e, se quiser, em reais. Para cartão de ponto, com
+        entrada, saída e intervalo, use a calculadora de{" "}
+        <Link href="/horas-trabalhadas">horas trabalhadas</Link>.
+      </p>
+    </>
+  );
+}

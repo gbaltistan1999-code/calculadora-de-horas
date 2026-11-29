@@ -1,0 +1,95 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+import { formatPostDate, getAllPosts, getPost, postPath } from "@/lib/blog";
+import { articleJsonLd, buildMetadata } from "@/lib/seo";
+import { calculatorLinks } from "@/lib/site-config";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getAllPosts().map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const post = getPost((await params).slug);
+  if (!post) return {};
+  return buildMetadata({
+    title: post.title,
+    description: post.description,
+    path: postPath(post.slug),
+    type: "article",
+    publishedTime: post.published,
+    modifiedTime: post.updated ?? post.published,
+  });
+}
+
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const post = getPost((await params).slug);
+  if (!post) notFound();
+  const path = postPath(post.slug);
+  const related = post.related
+    .map((h) => calculatorLinks.find((l) => l.href === h))
+    .filter((l): l is (typeof calculatorLinks)[number] => !!l);
+  const { Content } = post;
+
+  return (
+    <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6">
+      <Breadcrumbs
+        items={[
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path },
+        ]}
+      />
+      <JsonLd
+        data={articleJsonLd({
+          title: post.title,
+          description: post.description,
+          path,
+          published: post.published,
+          updated: post.updated,
+        })}
+      />
+      <header className="mb-8 mt-5">
+        <h1 className="text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">{post.title}</h1>
+        <p className="mt-3 text-sm text-stone-muted">
+          Publicado em <time dateTime={post.published}>{formatPostDate(post.published)}</time>
+          {post.updated && (
+            <>
+              {" "}
+              · Atualizado em <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>
+            </>
+          )}
+        </p>
+      </header>
+      <article className="prose-content">
+        <Content />
+      </article>
+
+      {related.length > 0 && (
+        <aside className="mt-12 rounded-xl border border-sand-200 bg-paper p-5">
+          <h2 className="text-lg font-semibold text-charcoal">Calculadoras relacionadas</h2>
+          <ul className="mt-3 space-y-2">
+            {related.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="group inline-flex items-center gap-1.5 font-medium text-accent hover:text-accent-dark">
+                  {l.label}
+                  <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <span className="block text-sm text-stone-muted">{l.description}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+
+      <p className="mt-8">
+        <Link href="/blog" className="text-sm text-stone-muted hover:text-charcoal hover:underline underline-offset-4">
+          ← Todos os artigos
+        </Link>
+      </p>
+    </div>
+  );
+}

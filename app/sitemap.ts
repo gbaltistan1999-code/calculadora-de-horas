@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
+import { getAllPosts, postPath } from "@/lib/blog";
 import { calculatorLinks, legalLinks } from "@/lib/site-config";
 
 export const dynamic = "force-static";
@@ -14,6 +15,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    { url: absoluteUrl("/blog"), lastModified, changeFrequency: "weekly", priority: 0.6 },
+    ...getAllPosts().map((p) => ({
+      url: absoluteUrl(postPath(p.slug)),
+      lastModified: new Date(p.updated ?? p.published),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
     })),
     { url: absoluteUrl("/perguntas-frequentes"), lastModified, changeFrequency: "yearly", priority: 0.4 },
     ...legalLinks.map((l) => ({

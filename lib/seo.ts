@@ -21,6 +21,10 @@ export function buildMetadata(opts: {
   description: string;
   path: string;
   noindex?: boolean;
+  /** Blog posts use "article" with ISO dates. */
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
 }): Metadata {
   const url = absoluteUrl(opts.path);
   return {
@@ -29,7 +33,9 @@ export function buildMetadata(opts: {
     alternates: { canonical: url },
     robots: opts.noindex ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {
-      type: "website",
+      ...(opts.type === "article"
+        ? { type: "article" as const, publishedTime: opts.publishedTime, modifiedTime: opts.modifiedTime }
+        : { type: "website" as const }),
       locale: siteConfig.locale,
       url,
       siteName: siteConfig.name,
@@ -96,5 +102,29 @@ export function websiteJsonLd() {
     name: siteConfig.name,
     url: absoluteUrl("/"),
     inLanguage: siteConfig.language,
+  };
+}
+
+export function articleJsonLd(opts: {
+  title: string;
+  description: string;
+  path: string;
+  published: string;
+  updated?: string;
+}) {
+  const org = { "@type": "Organization", name: siteConfig.name, url: absoluteUrl("/") };
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: opts.title,
+    description: opts.description,
+    url: absoluteUrl(opts.path),
+    mainEntityOfPage: absoluteUrl(opts.path),
+    datePublished: opts.published,
+    dateModified: opts.updated ?? opts.published,
+    inLanguage: siteConfig.language,
+    image: OG_IMAGE.url,
+    author: org,
+    publisher: { ...org, logo: { "@type": "ImageObject", url: `${siteConfig.url}/logo.png` } },
   };
 }
