@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+  <rect width="1000" height="440" rx="20" fill="#fff"/>
+  <text x="330" y="80" text-anchor="middle" font-size="26" font-weight="600" fill="#6b655d">Horas</text>
+  <text x="560" y="80" text-anchor="middle" font-size="26" font-weight="600" fill="#6b655d">Minutos</text>
+  <text x="330" y="160" text-anchor="middle" font-size="54" fill="#22201e">7</text>
+  <text x="560" y="160" text-anchor="middle" font-size="54" fill="#22201e">20</text>
+  <text x="200" y="230" text-anchor="middle" font-size="54" fill="#22201e">+</text>
+  <text x="330" y="230" text-anchor="middle" font-size="54" fill="#22201e">1</text>
+  <text x="560" y="230" text-anchor="middle" font-size="54" fill="#22201e">50</text>
+  <line x1="180" y1="260" x2="650" y2="260" stroke="#22201e" stroke-width="4"/>
+  <text x="330" y="335" text-anchor="middle" font-size="54" fill="#22201e">8</text>
+  <rect x="505" y="285" width="110" height="70" rx="12" fill="#fbeeec"/>
+  <text x="560" y="335" text-anchor="middle" font-size="54" font-weight="700" fill="#a33a2c">70</text>
+  <path d="M625 320 C 690 320, 690 210, 745 210" fill="none" stroke="#14736a" stroke-width="4"/>
+  <path d="M735 198 L750 210 L735 222" fill="none" stroke="#14736a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="770" y="175" font-size="28" fill="#3d3a36">70 min =</text>
+  <text x="770" y="220" font-size="28" fill="#3d3a36">1 h + 10 min</text>
+  <rect x="760" y="262" width="200" height="96" rx="14" fill="#e5f1ef"/>
+  <text x="860" y="330" text-anchor="middle" font-size="56" font-weight="700" fill="#14736a">9h10</text>
+  <text x="500" y="410" text-anchor="middle" font-size="22" fill="#6b655d">8 h + 1 h (do excesso) = 9 h  ·  sobram 10 min</text>
+</svg>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogFigure } from "@/components/BlogFigure";
 
 export default function Post() {
   return (
@@ -31,6 +32,13 @@ export default function Post() {
           minutos.
         </li>
       </ol>
+      <BlogFigure
+        src="/blog/como-somar-horas-metodo.svg"
+        width={1000}
+        height={440}
+        alt="Soma armada: 7 horas e 20 minutos mais 1 hora e 50 minutos dá 8 horas e 70 minutos; os 70 minutos viram 1 hora e 10 minutos, total 9h10"
+        caption="Quando os minutos passam de 59, cada 60 minutos viram 1 hora."
+      />
       <div className="example">
         <p>
           <strong>Semana de trabalho:</strong> 8h12 + 7h48 + 8h30 + 9h05 + 6h55.

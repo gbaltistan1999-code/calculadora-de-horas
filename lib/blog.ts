@@ -12,6 +12,8 @@ export type BlogPost = {
   updated?: string;
   /** Paths of calculator pages linked at the end of the post. */
   related: string[];
+  /** 1200x630 illustration shown on the post and in the blog list. */
+  cover: { src: string; alt: string };
   Content: ComponentType;
 };
 
@@ -28,6 +30,10 @@ const posts: BlogPost[] = [
       "Entenda por que a calculadora comum erra ao somar horas e aprenda o método passo a passo para somar e subtrair horas e minutos, com exemplos.",
     published: "2026-11-29",
     related: ["/horas-trabalhadas", "/converter-hora-decimal"],
+    cover: {
+      src: "/blog/como-somar-horas-capa.svg",
+      alt: "Calculadora comum mostrando 8,70 riscado, ao lado da soma correta 7h20 + 1h50 = 9h10",
+    },
     Content: ComoSomarHoras,
   },
   {
@@ -37,6 +43,10 @@ const posts: BlogPost[] = [
       "Saiba o que é hora decimal, por que 1,5 hora é 1h30 e não 1h50, e como converter entre hh:mm e decimal para calcular salário e cobrar serviços.",
     published: "2026-11-29",
     related: ["/converter-hora-decimal", "/horas-extras"],
+    cover: {
+      src: "/blog/hora-decimal-capa.svg",
+      alt: "Relógio com meia hora destacada e o texto 1,5 h = 1h30, e não 1h50",
+    },
     Content: HoraDecimal,
   },
 ];

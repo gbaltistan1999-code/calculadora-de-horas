@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogFigure } from "@/components/BlogFigure";
 
 export default function Post() {
   return (
@@ -15,6 +16,13 @@ export default function Post() {
         a parte depois da vírgula é uma fração de 60 minutos. Por isso <strong>1,5 hora é 1h30</strong>, e não 1h50:
         meia hora é metade de 60 minutos.
       </p>
+      <BlogFigure
+        src="/blog/hora-decimal-relogio.svg"
+        width={1000}
+        height={460}
+        alt="Relógio dividido em quartos: 15 minutos são 0,25 hora, 30 minutos 0,50, 45 minutos 0,75 e 60 minutos 1,00"
+        caption="Cada quarto do relógio equivale a 0,25 hora."
+      />
 
       <h2>Como converter hh:mm para decimal</h2>
       <p>Divida os minutos por 60 e some às horas.</p>

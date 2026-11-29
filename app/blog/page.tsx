@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { formatPostDate, getAllPosts, postPath } from "@/lib/blog";
@@ -26,13 +27,23 @@ export default function Page() {
           <li key={p.slug}>
             <Link
               href={postPath(p.slug)}
-              className="block rounded-xl border border-sand-200 bg-paper p-5 transition-colors hover:border-sand-300 hover:bg-sand-100"
+              className="flex flex-col gap-4 rounded-xl border border-sand-200 bg-paper p-4 transition-colors hover:border-sand-300 hover:bg-sand-100 sm:flex-row sm:items-start sm:p-5"
             >
+              <Image
+                src={p.cover.src}
+                alt=""
+                width={1200}
+                height={630}
+                unoptimized
+                className="h-auto w-full shrink-0 rounded-lg border border-sand-200 sm:w-56"
+              />
+              <div>
               <h2 className="text-xl font-semibold text-charcoal">{p.title}</h2>
               <p className="mt-2 leading-relaxed text-charcoal-soft">{p.description}</p>
               <p className="mt-3 text-sm text-stone-muted">
                 <time dateTime={p.published}>{formatPostDate(p.published)}</time>
               </p>
+              </div>
             </Link>
           </li>
         ))}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import { BlogFigure } from "@/components/BlogFigure";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { formatPostDate, getAllPosts, getPost, postPath } from "@/lib/blog";
@@ -64,6 +65,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           )}
         </p>
       </header>
+      <BlogFigure src={post.cover.src} alt={post.cover.alt} width={1200} height={630} priority />
       <article className="prose-content">
         <Content />
       </article>
