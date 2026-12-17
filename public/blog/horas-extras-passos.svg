@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+  <rect width="1000" height="460" fill="#faf9f7"/>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#6b655d"/>
+    </marker>
+  </defs>
+  <g font-size="20" fill="#3d3a36" text-anchor="middle">
+    <!-- Step boxes: 4 x 200 wide, gaps of 40 -->
+    <rect x="30" y="110" width="200" height="220" rx="16" fill="#fff" stroke="#d3cdc3" stroke-width="2"/>
+    <circle cx="130" cy="110" r="26" fill="#14736a"/><text x="130" y="118" font-size="24" font-weight="700" fill="#fff">1</text>
+    <text x="130" y="175" font-weight="600" fill="#22201e">Horas extras</text>
+    <text x="130" y="245" font-size="40" font-weight="700" fill="#22201e">4h15</text>
+    <text x="130" y="300" font-size="17" fill="#6b655d">soma da semana</text>
+
+    <rect x="270" y="110" width="200" height="220" rx="16" fill="#fff" stroke="#d3cdc3" stroke-width="2"/>
+    <circle cx="370" cy="110" r="26" fill="#14736a"/><text x="370" y="118" font-size="24" font-weight="700" fill="#fff">2</text>
+    <text x="370" y="175" font-weight="600" fill="#22201e">Hora decimal</text>
+    <text x="370" y="245" font-size="40" font-weight="700" fill="#22201e">4,25 h</text>
+    <text x="370" y="300" font-size="17" fill="#6b655d">15 ÷ 60 = 0,25</text>
+
+    <rect x="510" y="110" width="200" height="220" rx="16" fill="#fff" stroke="#d3cdc3" stroke-width="2"/>
+    <circle cx="610" cy="110" r="26" fill="#14736a"/><text x="610" y="118" font-size="24" font-weight="700" fill="#fff">3</text>
+    <text x="610" y="175" font-weight="600" fill="#22201e">Hora normal</text>
+    <text x="610" y="245" font-size="40" font-weight="700" fill="#22201e">R$ 12</text>
+    <text x="610" y="300" font-size="17" fill="#6b655d">R$ 2.400 ÷ 200</text>
+
+    <rect x="750" y="110" width="220" height="220" rx="16" fill="#e5f1ef" stroke="#14736a" stroke-width="2"/>
+    <circle cx="860" cy="110" r="26" fill="#14736a"/><text x="860" y="118" font-size="24" font-weight="700" fill="#fff">4</text>
+    <text x="860" y="175" font-weight="600" fill="#0f5a53">Valor (50%)</text>
+    <text x="860" y="245" font-size="40" font-weight="700" fill="#0f5a53">R$ 76,50</text>
+    <text x="860" y="300" font-size="17" fill="#0f5a53">4,25 × 12 × 1,5</text>
+  </g>
+  <g stroke="#6b655d" stroke-width="3" marker-end="url(#seta)">
+    <line x1="234" y1="220" x2="264" y2="220"/>
+    <line x1="474" y1="220" x2="504" y2="220"/>
+    <line x1="714" y1="220" x2="744" y2="220"/>
+  </g>
+  <text x="500" y="410" font-size="20" fill="#6b655d" text-anchor="middle">Divida os minutos por 60 antes de multiplicar: 4h15 é 4,25 h, e não 4,15.</text>
+</svg>

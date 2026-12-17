@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import ComoSomarHoras from "@/content/blog/como-somar-horas-e-minutos";
 import HoraDecimal from "@/content/blog/hora-decimal-o-que-e";
+import ComoCalcularHorasExtras from "@/content/blog/como-calcular-horas-extras";
 
 export type BlogPost = {
   slug: string;
@@ -48,6 +49,19 @@ const posts: BlogPost[] = [
       alt: "Relógio com meia hora destacada e o texto 1,5 h = 1h30, e não 1h50",
     },
     Content: HoraDecimal,
+  },
+  {
+    slug: "como-calcular-horas-extras",
+    title: "Como calcular horas extras: passo a passo com exemplos",
+    description:
+      "Aprenda a calcular horas extras a partir do cartão de ponto: tolerância, hora decimal, divisor, adicional de 50% e 100% e reflexo no DSR, com exemplos.",
+    published: "2026-12-17",
+    related: ["/horas-extras", "/horas-trabalhadas", "/banco-de-horas"],
+    cover: {
+      src: "/blog/horas-extras-capa.svg",
+      alt: "Barra de um dia com jornada de 8 horas e 1h30 de hora extra, e o cálculo 1,5 h × R$ 12 × 1,5 = R$ 27,00",
+    },
+    Content: ComoCalcularHorasExtras,
   },
 ];
 
