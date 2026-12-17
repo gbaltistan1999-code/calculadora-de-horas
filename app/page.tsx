@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, Briefcase, PiggyBank, ShieldCheck, TrendingUp } from "lucide-react";
 import { HomeCalculatorTabs } from "@/components/calculators/HomeCalculatorTabs";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -12,6 +12,13 @@ const DESCRIPTION =
   "Calculadora de horas grátis: some e subtraia horas, calcule horas trabalhadas, a diferença entre horários e a folha de ponto da semana. Sem cadastro.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/" });
+
+const quickLinks = [
+  { href: "/horas-trabalhadas", label: "Horas trabalhadas", text: "Dia e semana, com intervalo", icon: Briefcase },
+  { href: "/horas-extras", label: "Horas extras", text: "Valor com 50%, 100% ou outro", icon: TrendingUp },
+  { href: "/banco-de-horas", label: "Banco de horas", text: "Saldo positivo ou negativo", icon: PiggyBank },
+  { href: "/diferenca-entre-horarios", label: "Diferença de horários", text: "Inclusive após a meia-noite", icon: ArrowLeftRight },
+];
 
 export default function HomePage() {
   return (
@@ -26,10 +33,58 @@ export default function HomePage() {
             Some e subtraia horas e minutos, calcule as horas trabalhadas no dia, a diferença entre dois horários ou a
             folha de ponto da semana — sem erro de base 60.
           </p>
-          <p className="mt-2 text-sm font-medium text-stone-muted">Grátis · Rápida · Sem cadastro</p>
+          <p className="mt-2 text-sm text-stone-muted">
+            Feita para quem confere o cartão de ponto, freelancers que cobram por hora, RH e estudantes.{" "}
+            <span className="font-medium">Grátis · Rápida · Sem cadastro</span>
+          </p>
         </header>
 
         <HomeCalculatorTabs />
+
+        <nav aria-labelledby="acesso-rapido" className="mt-8">
+          <h2 id="acesso-rapido" className="text-sm font-semibold uppercase tracking-wide text-stone-muted">
+            Acesso rápido
+          </h2>
+          <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {quickLinks.map((q) => (
+              <li key={q.href}>
+                <Link
+                  href={q.href}
+                  className="group flex h-full flex-col gap-2 rounded-xl border border-sand-200 bg-paper p-3 hover:border-accent"
+                >
+                  <q.icon aria-hidden className="h-5 w-5 text-accent" />
+                  <span className="text-sm font-semibold text-charcoal group-hover:text-accent">{q.label}</span>
+                  <span className="text-xs leading-snug text-stone-muted">{q.text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <aside
+          aria-labelledby="como-calculamos"
+          className="mt-8 rounded-2xl border border-sand-200 bg-sand-100 p-4 text-sm leading-relaxed text-charcoal-soft sm:p-5"
+        >
+          <h2 id="como-calculamos" className="flex items-center gap-2 text-base font-semibold text-charcoal">
+            <ShieldCheck aria-hidden className="h-5 w-5 text-accent" />
+            Como os resultados são calculados
+          </h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>
+              <strong>Precisão:</strong> tudo é convertido em minutos inteiros, calculado e só no final mostrado em horas
+              e minutos. Assim não há erros de base 60 nem de arredondamento.
+            </li>
+            <li>
+              <strong>Privacidade:</strong> as contas rodam no seu navegador. Nada do que você digita é enviado ou
+              salvo.
+            </li>
+            <li>
+              <strong>Valores em reais:</strong> o total em hora decimal é multiplicado pelo valor da hora e
+              arredondado ao centavo. É uma estimativa bruta: não inclui INSS, IR, DSR ou outros reflexos e não
+              substitui o cálculo oficial da folha de pagamento.
+            </li>
+          </ul>
+        </aside>
 
         <article className="prose-content mt-14">
           <h2>Quatro calculadoras em um só lugar</h2>
@@ -144,9 +199,27 @@ export default function HomePage() {
             <p>
               <strong>Exemplo:</strong> 8h15 − 2h40
             </p>
-            <p>Como 15 é menor que 40, tire 1 hora de 8h15: ela vira 7h e os minutos viram 15 + 60 = 75.</p>
+            <ol>
+              <li>
+                Compare os minutos: 15 é menor que 40, então não dá para subtrair direto.
+              </li>
+              <li>
+                Pegue 1 hora emprestada das 8 horas: ficam <strong>7 horas</strong>, e essa hora vira 60 minutos que se
+                somam aos 15: 15 + 60 = <strong>75 minutos</strong>.
+              </li>
+              <li>Subtraia os minutos: 75 − 40 = 35 minutos.</li>
+              <li>Subtraia as horas: 7 − 2 = 5 horas.</li>
+            </ol>
             <p>
-              Agora: 7h75 − 2h40 = 5 horas e 35 minutos → <strong>5h35</strong>.
+              Resultado: <strong>5h35</strong>.
+            </p>
+            <p>
+              <strong>Atenção:</strong> no passo 2, “7 horas e 75 minutos” (que às vezes aparece escrito como 7h75) é só
+              um rascunho da conta. Não é um horário válido — 75 minutos não cabem em uma hora — e nunca deve ser o
+              resultado final.
+            </p>
+            <p>
+              Para conferir, faça a conta inversa: 5h35 + 2h40 = 7 horas e 75 minutos = 7h + 1h15 = 8h15. ✔
             </p>
           </div>
           <p>

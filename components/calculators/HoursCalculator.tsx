@@ -49,7 +49,7 @@ export function HoursCalculator() {
         { label: "Formato hh:mm", value: formatClock(total) },
         { label: "Hora decimal", value: `${formatDecimal(total / 60)} h` },
         { label: "Total em minutos", value: `${formatInteger(total)} min` },
-        ...(money !== null ? [{ label: "Valor total", value: formatBRL(money) }] : []),
+        ...(money !== null ? [{ label: "Valor bruto estimado", value: formatBRL(money) }] : []),
       ]
     : [];
 
@@ -69,7 +69,8 @@ export function HoursCalculator() {
       {money !== null && (
         <p className="mt-1">
           Valor: {formatDecimal(total / 60, 4)} h × {formatBRL(rateParsed && rateParsed.ok ? rateParsed.value : 0)} ={" "}
-          {formatBRL(money)} (arredondado ao centavo).
+          {formatBRL(money)} (arredondado ao centavo). É uma estimativa bruta, sem descontos de INSS, IR ou
+          reflexos; não substitui o cálculo da folha de pagamento.
         </p>
       )}
     </>
