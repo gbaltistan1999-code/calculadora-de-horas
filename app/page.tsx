@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { HoursCalculator } from "@/components/calculators/HoursCalculator";
+import { HomeCalculatorTabs } from "@/components/calculators/HomeCalculatorTabs";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { homeFaqs } from "@/data/home";
@@ -9,7 +9,7 @@ import { calculatorLinks } from "@/lib/site-config";
 
 const TITLE = "Calculadora de Horas: Somar e Subtrair Horas e Minutos";
 const DESCRIPTION =
-  "Calculadora de horas grátis: some e subtraia horas e minutos, veja o total em hora decimal e em reais. Rápida, sem cadastro e fácil de usar.";
+  "Calculadora de horas grátis: some e subtraia horas, calcule horas trabalhadas, a diferença entre horários e a folha de ponto da semana. Sem cadastro.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/" });
 
@@ -23,13 +23,40 @@ export default function HomePage() {
         <header className="mb-6">
           <h1 className="text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">Calculadora de Horas</h1>
           <p className="mt-3 text-lg leading-relaxed text-charcoal-soft">
-            Some e subtraia horas e minutos sem erro. Veja o total em horas, em hora decimal e, se quiser, em reais.
+            Some e subtraia horas e minutos, calcule as horas trabalhadas no dia, a diferença entre dois horários ou a
+            folha de ponto da semana — sem erro de base 60.
           </p>
+          <p className="mt-2 text-sm font-medium text-stone-muted">Grátis · Rápida · Sem cadastro</p>
         </header>
 
-        <HoursCalculator />
+        <HomeCalculatorTabs />
 
         <article className="prose-content mt-14">
+          <h2>Quatro calculadoras em um só lugar</h2>
+          <p>Escolha a aba que corresponde à sua dúvida, logo acima:</p>
+          <ul>
+            <li>
+              <strong>Somar horas</strong>: some e subtraia quantas durações quiser (por exemplo, 3h45 + 2h30 − 0h50) e
+              veja o total em horas, hora decimal, minutos e, se informar o valor da hora, em reais.
+            </li>
+            <li>
+              <strong>Horas trabalhadas</strong>: informe entrada, saída e intervalo; a calculadora desconta a pausa e
+              entende jornadas que passam da meia-noite.
+            </li>
+            <li>
+              <strong>Diferença de horas</strong>: descubra quanto tempo há entre dois horários, como 22:00 e 06:00 (8
+              horas).
+            </li>
+            <li>
+              <strong>Folha de ponto</strong>: preencha os horários de segunda a domingo para ter o total da semana, a
+              média por dia e baixar tudo em CSV para abrir no Excel ou no Google Planilhas.
+            </li>
+          </ul>
+          <p>
+            Para calcular o valor de horas extras, o saldo do banco de horas ou o adicional noturno, use as{" "}
+            <a href="#outras-calculadoras">calculadoras específicas</a> no fim da página.
+          </p>
+
           <h2>O que a calculadora de horas faz</h2>
           <p>
             Esta ferramenta soma e subtrai durações em horas e minutos respeitando a base 60 do tempo — o ponto em que a
@@ -55,7 +82,7 @@ export default function HomePage() {
             que 24 horas e também negativo, quando as subtrações superam as somas.
           </p>
 
-          <h2>Como usar a calculadora</h2>
+          <h2>Como usar a aba Somar horas</h2>
           <ol>
             <li>Em cada linha, escolha a operação: <strong>+ somar</strong> ou <strong>− subtrair</strong>.</li>
             <li>Digite as horas e os minutos (de 0 a 59). Campos vazios contam como zero.</li>

@@ -5,7 +5,8 @@ import Link from "next/link";
 import { formatClock, formatDecimal, formatHM, formatHMWords } from "@/lib/format";
 import { workedMinutes } from "@/lib/labor";
 import { parseClockTime, parseDurationText } from "@/lib/time";
-import { CalculatorCard, ErrorList, Field, inputCls, normalizeClockInput, PrivacyNote, ResultPanel, Segmented } from "./ui";
+import { Download } from "lucide-react";
+import { btnSecondary, CalculatorCard, ErrorList, Field, inputCls, normalizeClockInput, PrivacyNote, ResultPanel, Segmented } from "./ui";
 
 type DayRow = { entry: string; exit: string; brk: string };
 const DAYS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
@@ -39,9 +40,34 @@ function breakNote(c: DayCalc) {
   return null;
 }
 
-export function WorkedHoursCalculator() {
+/** Semicolon-separated CSV, the format Excel in pt-BR opens without an import wizard. */
+function weekCsv(week: DayRow[], calcs: DayCalc[], total: number): string {
+  const lines = ["Dia;Entrada;Saída;Intervalo;Total (hh:mm);Total (hora decimal)"];
+  week.forEach((d, i) => {
+    const c = calcs[i];
+    if (!c || !c.ok) return;
+    lines.push([DAYS[i], d.entry, d.exit, formatClock(c.brk), formatClock(c.minutes), formatDecimal(c.minutes / 60)].join(";"));
+  });
+  lines.push(["Total da semana", "", "", "", formatClock(total), formatDecimal(total / 60)].join(";"));
+  return lines.join("\r\n");
+}
+
+function downloadCsv(content: string, filename: string) {
+  // The BOM makes Excel read the file as UTF-8 (accents in "Terça", "Sábado").
+  const blob = new Blob(["\uFEFF" + content], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+export function WorkedHoursCalculator({ initialMode = "day" }: { initialMode?: "day" | "week" }) {
   const uid = useId();
-  const [mode, setMode] = useState<"day" | "week">("day");
+  const [mode, setMode] = useState<"day" | "week">(initialMode);
   const [day, setDay] = useState<DayRow>({ entry: "08:00", exit: "17:00", brk: "1:00" });
   const [week, setWeek] = useState<DayRow[]>(emptyWeek);
 
@@ -52,7 +78,7 @@ export function WorkedHoursCalculator() {
     const note = breakNote(c);
     return (
       <CalculatorCard title="Calculadora de horas trabalhadas">
-        <ModeSwitch mode={mode} setMode={setMode} />
+        <ModeSwitch name={`${uid}-modo`} mode={mode} setMode={setMode} />
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           <Field id={`${uid}-in`} label="Entrada" placeholder="08:00" inputMode="numeric" hint="Formato 24h (HH:MM)"
             value={day.entry} onChange={(e) => setDay({ ...day, entry: e.target.value })}
@@ -113,7 +139,7 @@ export function WorkedHoursCalculator() {
 
   return (
     <CalculatorCard title="Calculadora de horas trabalhadas na semana">
-      <ModeSwitch mode={mode} setMode={setMode} />
+      <ModeSwitch name={`${uid}-modo`} mode={mode} setMode={setMode} />
       <div className="relative mt-5 overflow-x-auto">
         <table className="w-full min-w-[34rem] border-separate border-spacing-y-2 text-sm">
           <caption className="sr-only">Horários de segunda a domingo</caption>
@@ -184,15 +210,22 @@ export function WorkedHoursCalculator() {
         copyText={valid.length ? `Total semanal: ${formatHM(total)} (${formatDecimal(total / 60)} h)` : ""}
         onReset={() => setWeek(emptyWeek())}
       />
+      <div className="mt-3">
+        <button type="button" className={btnSecondary} disabled={!valid.length}
+          onClick={() => downloadCsv(weekCsv(week, calcs, total), "folha-de-ponto-semanal.csv")}>
+          <Download aria-hidden className="h-4 w-4" />
+          Baixar CSV (Excel)
+        </button>
+      </div>
       <PrivacyNote />
     </CalculatorCard>
   );
 }
 
-function ModeSwitch({ mode, setMode }: { mode: "day" | "week"; setMode: (m: "day" | "week") => void }) {
+function ModeSwitch({ name, mode, setMode }: { name: string; mode: "day" | "week"; setMode: (m: "day" | "week") => void }) {
   return (
     <Segmented
-      name="modo-horas-trabalhadas"
+      name={name}
       legend="O que você quer calcular?"
       value={mode}
       onChange={setMode}
