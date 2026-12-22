@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: securityHeaders },
       { source: "/blog/:file(.+\\.svg)", headers: [publicAssetCache] },
       { source: "/logo.png", headers: [publicAssetCache] },
+      { source: "/autor/:file*", headers: [publicAssetCache] },
     ];
   },
 };

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { StaticPage } from "@/components/StaticPage";
 import { buildMetadata } from "@/lib/seo";
@@ -70,6 +71,16 @@ export default function Page() {
       </p>
 
       <h2 id="autor">Quem escreve</h2>
+      <div className="not-prose mb-4 flex items-center gap-4">
+        <Image
+          src={siteConfig.author.image}
+          alt={`Foto de ${siteConfig.author.name}`}
+          width={112}
+          height={112}
+          className="h-24 w-24 shrink-0 rounded-full border border-sand-200 object-cover sm:h-28 sm:w-28"
+        />
+        <span className="text-lg font-semibold text-charcoal">{siteConfig.author.name}</span>
+      </div>
       <p>
         Os artigos do blog e as explicações das calculadoras são escritos por{" "}
         <strong>{siteConfig.author.name}</strong>. Cada texto trabalhista indica as fontes oficiais consultadas, e as

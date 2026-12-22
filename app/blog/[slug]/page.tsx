@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -56,11 +57,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       />
       <header className="mb-8 mt-5">
         <h1 className="text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">{post.title}</h1>
-        <p className="mt-3 text-sm text-stone-muted">
-          Por{" "}
+        <p className="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-stone-muted">
+          <Image
+            src={siteConfig.author.image}
+            alt=""
+            width={32}
+            height={32}
+            className="mr-1 h-8 w-8 rounded-full border border-sand-200 object-cover"
+          />
+          Por
           <Link href={siteConfig.author.url} rel="author" className="font-medium text-charcoal-soft hover:underline underline-offset-4">
             {siteConfig.author.name}
-          </Link>{" "}
+          </Link>
           · Publicado em <time dateTime={post.published}>{formatPostDate(post.published)}</time>
           {post.updated && (
             <>

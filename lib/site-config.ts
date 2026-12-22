@@ -21,7 +21,7 @@ export const siteConfig = {
    * (byline + BlogPosting schema), the About and Methodology pages. Add a
    * role or credential here only if it is real.
    */
-  author: { name: "Ashfaq Ahmed", url: "/sobre#autor" },
+  author: { name: "Ashfaq Ahmed", url: "/sobre#autor", image: "/autor/ashfaq-ahmed.webp" },
   /** Google Search Console HTML-tag verification code (public, not a secret). */
   googleSiteVerification: "3ZmFTX_FjOBtBHg9IEHnVFvfFkJjxAgfDAqiWLKuIVg",
   /** Date the legal/content texts were last reviewed (DD/MM/AAAA). */

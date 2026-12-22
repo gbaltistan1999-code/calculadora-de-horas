@@ -149,6 +149,7 @@ export function articleJsonLd(opts: {
       "@type": "Person",
       name: siteConfig.author.name,
       url: absoluteUrl(siteConfig.author.url),
+      image: absoluteUrl(siteConfig.author.image),
     },
     publisher: { ...org, logo: { "@type": "ImageObject", url: `${siteConfig.url}/logo.png` } },
   };
