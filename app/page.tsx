@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeftRight, ArrowRight, Briefcase, Check, PiggyBank, ShieldCheck, TrendingUp, X } from "lucide-react";
 import { HomeCalculatorTabs } from "@/components/calculators/HomeCalculatorTabs";
@@ -6,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { homeFaqs } from "@/data/home";
 import { formatPostDate, getAllPosts, postPath } from "@/lib/blog";
 import { buildMetadata, organizationJsonLd, webApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
-import { calculatorLinks } from "@/lib/site-config";
+import { calculatorLinks, siteConfig } from "@/lib/site-config";
 
 const TITLE = "Calculadora de Horas: Somar e Subtrair Horas e Minutos";
 const DESCRIPTION =
@@ -452,6 +453,37 @@ export default function HomePage() {
             diferentes; confira sempre a sua escala.
           </p>
         </article>
+
+        <section
+          aria-labelledby="sobre-o-autor"
+          className="mt-14 flex flex-col gap-4 rounded-2xl border border-sand-200 bg-paper p-5 sm:flex-row sm:items-center sm:p-6"
+        >
+          <Image
+            src={siteConfig.author.image}
+            alt={`Foto de ${siteConfig.author.name}`}
+            width={96}
+            height={96}
+            className="h-20 w-20 shrink-0 rounded-full border border-sand-200 object-cover sm:h-24 sm:w-24"
+          />
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-muted">Sobre o autor</p>
+            <h2 id="sobre-o-autor" className="mt-1 text-xl font-bold tracking-tight text-charcoal">
+              {siteConfig.author.name}
+            </h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-charcoal-soft">
+              Escreve os artigos do blog e as explicações das calculadoras. As regras de cálculo e as fontes oficiais
+              usadas estão documentadas na metodologia do site.
+            </p>
+            <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+              <Link href={siteConfig.author.url} rel="author" className="font-medium text-accent underline underline-offset-2">
+                Conheça o autor
+              </Link>
+              <Link href="/metodologia" className="font-medium text-accent underline underline-offset-2">
+                Ver a metodologia
+              </Link>
+            </p>
+          </div>
+        </section>
 
         <section aria-labelledby="do-blog" className="mt-14">
           <h2 id="do-blog" className="text-2xl font-bold tracking-tight text-charcoal">
