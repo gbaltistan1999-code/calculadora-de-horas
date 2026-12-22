@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
-  <rect width="1000" height="460" rx="20" fill="#141821"/>
-  <path d="M300 230 L300 65 A165 165 0 1 1 135 230 Z" fill="#232b14"/>
-  <circle cx="300" cy="230" r="165" fill="none" stroke="#edeff3" stroke-width="5"/>
-  <g stroke="#c6f24e" stroke-width="3" stroke-dasharray="6 6">
+  <rect width="1000" height="460" rx="20" fill="#fff"/>
+  <path d="M300 230 L300 65 A165 165 0 1 1 135 230 Z" fill="#e5f1ef"/>
+  <circle cx="300" cy="230" r="165" fill="none" stroke="#22201e" stroke-width="5"/>
+  <g stroke="#14736a" stroke-width="3" stroke-dasharray="6 6">
     <line x1="300" y1="230" x2="465" y2="230"/><line x1="300" y1="230" x2="300" y2="395"/>
   </g>
-  <line x1="300" y1="230" x2="300" y2="65" stroke="#c6f24e" stroke-width="3" stroke-dasharray="6 6"/>
-  <line x1="300" y1="230" x2="160" y2="230" stroke="#edeff3" stroke-width="8" stroke-linecap="round"/>
-  <circle cx="300" cy="230" r="10" fill="#edeff3"/>
-  <text x="300" y="45" text-anchor="middle" font-size="24" font-weight="600" fill="#c9ceda">0,00 · 1,00</text>
-  <text x="480" y="238" font-size="24" font-weight="600" fill="#c6f24e">0,25</text>
-  <text x="300" y="430" text-anchor="middle" font-size="24" font-weight="600" fill="#c6f24e">0,50</text>
-  <text x="120" y="238" text-anchor="end" font-size="24" font-weight="600" fill="#c6f24e">0,75</text>
-  <text x="600" y="90" font-size="24" fill="#9aa3b5">minutos ÷ 60 = hora decimal</text>
-  <g font-size="36" fill="#edeff3">
-    <text x="600" y="160">15 min</text><text x="900" y="160" text-anchor="end" font-weight="700" fill="#c6f24e">0,25 h</text>
-    <text x="600" y="230">30 min</text><text x="900" y="230" text-anchor="end" font-weight="700" fill="#c6f24e">0,50 h</text>
-    <text x="600" y="300">45 min</text><text x="900" y="300" text-anchor="end" font-weight="700" fill="#c6f24e">0,75 h</text>
-    <text x="600" y="370">60 min</text><text x="900" y="370" text-anchor="end" font-weight="700" fill="#c6f24e">1,00 h</text>
+  <line x1="300" y1="230" x2="300" y2="65" stroke="#14736a" stroke-width="3" stroke-dasharray="6 6"/>
+  <line x1="300" y1="230" x2="160" y2="230" stroke="#22201e" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="300" cy="230" r="10" fill="#22201e"/>
+  <text x="300" y="45" text-anchor="middle" font-size="24" font-weight="600" fill="#3d3a36">0,00 · 1,00</text>
+  <text x="480" y="238" font-size="24" font-weight="600" fill="#14736a">0,25</text>
+  <text x="300" y="430" text-anchor="middle" font-size="24" font-weight="600" fill="#14736a">0,50</text>
+  <text x="120" y="238" text-anchor="end" font-size="24" font-weight="600" fill="#14736a">0,75</text>
+  <text x="600" y="90" font-size="24" fill="#6b655d">minutos ÷ 60 = hora decimal</text>
+  <g font-size="36" fill="#22201e">
+    <text x="600" y="160">15 min</text><text x="900" y="160" text-anchor="end" font-weight="700" fill="#14736a">0,25 h</text>
+    <text x="600" y="230">30 min</text><text x="900" y="230" text-anchor="end" font-weight="700" fill="#14736a">0,50 h</text>
+    <text x="600" y="300">45 min</text><text x="900" y="300" text-anchor="end" font-weight="700" fill="#14736a">0,75 h</text>
+    <text x="600" y="370">60 min</text><text x="900" y="370" text-anchor="end" font-weight="700" fill="#14736a">1,00 h</text>
   </g>
-  <g stroke="#252b36" stroke-width="2">
+  <g stroke="#e6e2db" stroke-width="2">
     <line x1="600" y1="190" x2="900" y2="190"/><line x1="600" y1="260" x2="900" y2="260"/><line x1="600" y1="330" x2="900" y2="330"/>
   </g>
 </svg>

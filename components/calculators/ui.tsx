@@ -14,14 +14,14 @@ import { Check, Copy, RotateCcw, ShieldCheck } from "lucide-react";
 import { formatClock, formatHM } from "@/lib/format";
 
 /**
- * True inside the homepage's "Painel noturno" panel. Calculators keep their
+ * True inside the homepage calculator panel. Calculators keep their
  * logic; only the result display changes (big hh:mm clock with count-up,
  * result boxes, lime copy button).
  */
 export const NightPanelContext = createContext(false);
 export const useNightPanel = () => useContext(NightPanelContext);
 
-/** Label of the hh:mm result line, hidden in the night panel because the big number already is hh:mm. */
+/** Label of the hh:mm result line, hidden in the homepage panel because the big number already is hh:mm. */
 export const CLOCK_LABEL = "Formato hh:mm";
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
@@ -159,7 +159,7 @@ export function ResultPanel({
   onReset,
 }: {
   main: string | null;
-  /** The result in minutes, when it is a duration: lets the night panel show it as an animated hh:mm. */
+  /** The result in minutes, when it is a duration: lets the homepage panel show it as an animated hh:mm. */
   mainMinutes?: number | null;
   mainLabel: string;
   lines?: ResultLine[];
@@ -172,7 +172,7 @@ export function ResultPanel({
     const hasClock = typeof mainMinutes === "number";
     const boxes = hasClock ? lines.filter((l) => l.label !== CLOCK_LABEL) : lines;
     return (
-      <div className="mt-6 rounded-2xl border border-sand-200 bg-sand-50 p-4 sm:p-6">
+      <div className="mt-6 rounded-2xl border border-accent/20 bg-accent-soft p-4 sm:p-6">
         <div aria-live="polite" aria-atomic="true">
           <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,16rem)]">
             <div className="min-w-0">

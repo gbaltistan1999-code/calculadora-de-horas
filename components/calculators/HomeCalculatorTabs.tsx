@@ -86,7 +86,7 @@ export function HomeCalculatorTabs() {
                 onClick={() => setActive(i)}
                 onKeyDown={onKeyDown}
                 className={`relative flex min-h-14 shrink-0 flex-col items-start justify-center rounded-xl px-4 py-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  selected ? "bg-sand-100 text-charcoal" : "text-charcoal-soft hover:bg-sand-100/60"
+                  selected ? "bg-accent-soft text-accent-dark" : "text-charcoal-soft hover:bg-sand-100"
                 }`}
               >
                 {/* Active marker: left bar on desktop, bottom bar on the mobile row. */}

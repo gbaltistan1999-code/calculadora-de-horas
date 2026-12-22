@@ -54,7 +54,7 @@ export default function HomePage() {
             Uma hora tem 60 minutos, não 100
           </h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-3">
-            <li className="rounded-2xl border border-danger/40 bg-paper p-5">
+            <li className="rounded-2xl border border-danger/25 bg-danger-soft p-5">
               <p className="flex items-center gap-2 text-sm font-semibold text-danger">
                 <X aria-hidden className="h-4 w-4" /> Calculadora comum
               </p>
@@ -63,7 +63,7 @@ export default function HomePage() {
               </p>
               <p className="mt-2 text-xs text-stone-muted">Conta em base 10, como se a hora tivesse 100 minutos.</p>
             </li>
-            <li className="rounded-2xl border border-accent/50 bg-paper p-5">
+            <li className="rounded-2xl border border-accent/25 bg-accent-soft p-5">
               <p className="flex items-center gap-2 text-sm font-semibold text-accent">
                 <Check aria-hidden className="h-4 w-4" /> Calculadora de Horas
               </p>

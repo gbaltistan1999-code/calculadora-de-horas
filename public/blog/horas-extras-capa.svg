@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
-  <rect width="1200" height="630" fill="#1a1f2a"/>
+  <rect width="1200" height="630" fill="#f3f1ed"/>
   <!-- Day bar: 8h normal journey + 1h30 overtime -->
-  <text x="90" y="150" font-size="34" font-weight="600" fill="#9aa3b5">Segunda-feira</text>
-  <rect x="90" y="180" width="640" height="96" rx="14" fill="#141821" stroke="#3a4250" stroke-width="3"/>
-  <text x="410" y="242" font-size="40" font-weight="600" fill="#c9ceda" text-anchor="middle">Jornada 8h</text>
-  <rect x="730" y="180" width="200" height="96" rx="14" fill="#c6f24e"/>
-  <text x="830" y="242" font-size="40" font-weight="700" fill="#141821" text-anchor="middle">+1h30</text>
-  <text x="90" y="320" font-size="28" fill="#9aa3b5">08:00</text>
-  <text x="930" y="320" font-size="28" fill="#9aa3b5" text-anchor="end">18:30</text>
+  <text x="90" y="150" font-size="34" font-weight="600" fill="#6b655d">Segunda-feira</text>
+  <rect x="90" y="180" width="640" height="96" rx="14" fill="#fff" stroke="#d3cdc3" stroke-width="3"/>
+  <text x="410" y="242" font-size="40" font-weight="600" fill="#3d3a36" text-anchor="middle">Jornada 8h</text>
+  <rect x="730" y="180" width="200" height="96" rx="14" fill="#14736a"/>
+  <text x="830" y="242" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">+1h30</text>
+  <text x="90" y="320" font-size="28" fill="#6b655d">08:00</text>
+  <text x="930" y="320" font-size="28" fill="#6b655d" text-anchor="end">18:30</text>
   <!-- Calculation -->
-  <text x="90" y="440" font-size="64" font-weight="700" fill="#edeff3">1,5 h × R$ 12 × 1,5</text>
-  <text x="90" y="530" font-size="64" font-weight="700" fill="#c6f24e">= R$ 27,00</text>
-  <text x="560" y="525" font-size="34" fill="#9aa3b5">de hora extra a 50%</text>
+  <text x="90" y="440" font-size="64" font-weight="700" fill="#22201e">1,5 h × R$ 12 × 1,5</text>
+  <text x="90" y="530" font-size="64" font-weight="700" fill="#14736a">= R$ 27,00</text>
+  <text x="560" y="525" font-size="34" fill="#6b655d">de hora extra a 50%</text>
 </svg>
