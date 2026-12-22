@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { Viewport } from "next";
 import { ArrowLeftRight, ArrowRight, Briefcase, Check, PiggyBank, ShieldCheck, TrendingUp, X } from "lucide-react";
 import { HomeCalculatorTabs } from "@/components/calculators/HomeCalculatorTabs";
 import { Faq } from "@/components/Faq";
@@ -13,9 +12,6 @@ const DESCRIPTION =
   "Calculadora de horas grátis: some e subtraia horas, calcule horas trabalhadas, a diferença entre horários e a folha de ponto da semana. Sem cadastro.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/" });
-
-// Mobile browser bar matches the dark homepage.
-export const viewport: Viewport = { themeColor: "#0d1015" };
 
 /** "Outras calculadoras" on the homepage (worked hours already lives in the panel above). */
 const otherCalculators = calculatorLinks.filter((l) => l.href !== "/horas-trabalhadas");
@@ -33,8 +29,7 @@ export default function HomePage() {
       <JsonLd
         data={[websiteJsonLd(), webApplicationJsonLd({ name: "Calculadora de Horas", description: DESCRIPTION, path: "/" })]}
       />
-      {/* .theme-night switches the whole page (header and footer included) to the dark "Painel noturno" theme. */}
-      <div className="theme-night">
+      <div>
       <div className="mx-auto max-w-5xl px-4 pt-10 sm:px-6 sm:pt-14">
         <header className="mx-auto mb-8 max-w-3xl text-center">
           <p className="num inline-block rounded-full border border-accent/40 bg-accent-soft px-3 py-1 text-xs font-semibold tracking-[0.12em] text-accent">

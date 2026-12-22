@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
-  <rect width="1200" height="630" fill="#f3f1ed"/>
-  <circle cx="380" cy="315" r="210" fill="#fff" stroke="#e6e2db" stroke-width="4"/>
-  <path d="M380 315 L380 105 A210 210 0 0 1 380 525 Z" fill="#e5f1ef"/>
-  <circle cx="380" cy="315" r="210" fill="none" stroke="#22201e" stroke-width="6"/>
-  <g stroke="#22201e" stroke-width="6" stroke-linecap="round">
+  <rect width="1200" height="630" fill="#1a1f2a"/>
+  <circle cx="380" cy="315" r="210" fill="#141821" stroke="#252b36" stroke-width="4"/>
+  <path d="M380 315 L380 105 A210 210 0 0 1 380 525 Z" fill="#232b14"/>
+  <circle cx="380" cy="315" r="210" fill="none" stroke="#edeff3" stroke-width="6"/>
+  <g stroke="#edeff3" stroke-width="6" stroke-linecap="round">
     <line x1="380" y1="120" x2="380" y2="150"/><line x1="575" y1="315" x2="545" y2="315"/>
     <line x1="380" y1="510" x2="380" y2="480"/><line x1="185" y1="315" x2="215" y2="315"/>
   </g>
-  <line x1="380" y1="315" x2="380" y2="470" stroke="#14736a" stroke-width="10" stroke-linecap="round"/>
-  <line x1="380" y1="315" x2="460" y2="200" stroke="#22201e" stroke-width="12" stroke-linecap="round"/>
-  <circle cx="380" cy="315" r="14" fill="#22201e"/>
-  <text x="680" y="270" font-size="104" font-weight="700" fill="#22201e">1,5 h</text>
-  <text x="680" y="390" font-size="104" font-weight="700" fill="#14736a">= 1h30</text>
-  <text x="684" y="460" font-size="36" fill="#6b655d">e não 1h50</text>
+  <line x1="380" y1="315" x2="380" y2="470" stroke="#c6f24e" stroke-width="10" stroke-linecap="round"/>
+  <line x1="380" y1="315" x2="460" y2="200" stroke="#edeff3" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="380" cy="315" r="14" fill="#edeff3"/>
+  <text x="680" y="270" font-size="104" font-weight="700" fill="#edeff3">1,5 h</text>
+  <text x="680" y="390" font-size="104" font-weight="700" fill="#c6f24e">= 1h30</text>
+  <text x="684" y="460" font-size="36" fill="#9aa3b5">e não 1h50</text>
 </svg>

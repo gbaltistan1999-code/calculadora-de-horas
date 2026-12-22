@@ -220,13 +220,13 @@ export function ResultPanel({
     <div className="mt-6 rounded-xl bg-sand-100 p-4 sm:p-5">
       <div aria-live="polite" aria-atomic="true">
         <p className="text-sm font-medium text-stone-muted">{mainLabel}</p>
-        <p className="mt-1 text-4xl font-bold tracking-tight text-charcoal tabular-nums sm:text-5xl">{main ?? "—"}</p>
+        <p className="num mt-1 text-4xl font-bold tracking-tight text-accent tabular-nums sm:text-5xl">{main ?? "—"}</p>
         {lines.length > 0 && (
           <dl className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
             {lines.map((l) => (
               <div key={l.label} className="flex items-baseline justify-between gap-3 border-b border-sand-200 pb-1.5">
                 <dt className="text-sm text-stone-muted">{l.label}</dt>
-                <dd className="font-semibold text-charcoal tabular-nums">{l.value}</dd>
+                <dd className="num font-semibold text-charcoal tabular-nums">{l.value}</dd>
               </div>
             ))}
           </dl>

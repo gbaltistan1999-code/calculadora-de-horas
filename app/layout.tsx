@@ -16,23 +16,20 @@ export const metadata: Metadata = {
   verification: { google: siteConfig.googleSiteVerification },
 };
 
-// Self-hosted by next/font (no request to Google at runtime). Only the dark
-// homepage uses them, so they are not preloaded on every page.
+// Self-hosted by next/font (no request to Google at runtime); used on every page.
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
   display: "swap",
-  preload: false,
 });
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap",
-  preload: false,
 });
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#0d1015",
   width: "device-width",
   initialScale: 1,
 };

@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
-  <rect width="1200" height="630" fill="#f3f1ed"/>
-  <rect x="120" y="120" width="400" height="370" rx="28" fill="#fff" stroke="#e6e2db" stroke-width="3"/>
-  <rect x="150" y="150" width="340" height="110" rx="14" fill="#22201e"/>
-  <text x="465" y="230" text-anchor="end" font-size="64" font-family="ui-monospace, Consolas, monospace" fill="#fff">8,70</text>
-  <line x1="300" y1="208" x2="475" y2="208" stroke="#d9604c" stroke-width="7" stroke-linecap="round"/>
-  <g fill="#e6e2db">
+  <rect width="1200" height="630" fill="#1a1f2a"/>
+  <rect x="120" y="120" width="400" height="370" rx="28" fill="#141821" stroke="#252b36" stroke-width="3"/>
+  <rect x="150" y="150" width="340" height="110" rx="14" fill="#edeff3"/>
+  <text x="465" y="230" text-anchor="end" font-size="64" font-family="ui-monospace, Consolas, monospace" fill="#141821">8,70</text>
+  <line x1="300" y1="208" x2="475" y2="208" stroke="#ff8a7a" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#252b36">
     <rect x="150" y="290" width="70" height="70" rx="12"/><rect x="240" y="290" width="70" height="70" rx="12"/>
-    <rect x="330" y="290" width="70" height="70" rx="12"/><rect x="420" y="290" width="70" height="70" rx="12" fill="#d3cdc3"/>
+    <rect x="330" y="290" width="70" height="70" rx="12"/><rect x="420" y="290" width="70" height="70" rx="12" fill="#3a4250"/>
     <rect x="150" y="385" width="70" height="70" rx="12"/><rect x="240" y="385" width="70" height="70" rx="12"/>
-    <rect x="330" y="385" width="70" height="70" rx="12"/><rect x="420" y="385" width="70" height="70" rx="12" fill="#d3cdc3"/>
+    <rect x="330" y="385" width="70" height="70" rx="12"/><rect x="420" y="385" width="70" height="70" rx="12" fill="#3a4250"/>
   </g>
-  <rect x="600" y="120" width="480" height="370" rx="28" fill="#fff" stroke="#e6e2db" stroke-width="3"/>
-  <text x="1020" y="215" text-anchor="end" font-size="58" fill="#3d3a36">7h20</text>
-  <text x="1020" y="290" text-anchor="end" font-size="58" fill="#3d3a36">+ 1h50</text>
-  <line x1="700" y1="320" x2="1020" y2="320" stroke="#22201e" stroke-width="4"/>
-  <text x="1020" y="420" text-anchor="end" font-size="88" font-weight="700" fill="#14736a">9h10</text>
-  <text x="320" y="555" text-anchor="middle" font-size="30" fill="#6b655d">Calculadora comum: base 10</text>
-  <text x="840" y="555" text-anchor="middle" font-size="30" font-weight="600" fill="#14736a">Relógio: base 60</text>
+  <rect x="600" y="120" width="480" height="370" rx="28" fill="#141821" stroke="#252b36" stroke-width="3"/>
+  <text x="1020" y="215" text-anchor="end" font-size="58" fill="#c9ceda">7h20</text>
+  <text x="1020" y="290" text-anchor="end" font-size="58" fill="#c9ceda">+ 1h50</text>
+  <line x1="700" y1="320" x2="1020" y2="320" stroke="#edeff3" stroke-width="4"/>
+  <text x="1020" y="420" text-anchor="end" font-size="88" font-weight="700" fill="#c6f24e">9h10</text>
+  <text x="320" y="555" text-anchor="middle" font-size="30" fill="#9aa3b5">Calculadora comum: base 10</text>
+  <text x="840" y="555" text-anchor="middle" font-size="30" font-weight="600" fill="#c6f24e">Relógio: base 60</text>
 </svg>
