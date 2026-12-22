@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { formatPostDate, getAllPosts, getPost, postPath } from "@/lib/blog";
 import { articleJsonLd, buildMetadata } from "@/lib/seo";
-import { calculatorLinks } from "@/lib/site-config";
+import { calculatorLinks, siteConfig } from "@/lib/site-config";
 
 export const dynamicParams = false;
 
@@ -57,7 +57,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <header className="mb-8 mt-5">
         <h1 className="text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">{post.title}</h1>
         <p className="mt-3 text-sm text-stone-muted">
-          Publicado em <time dateTime={post.published}>{formatPostDate(post.published)}</time>
+          Por{" "}
+          <Link href={siteConfig.author.url} rel="author" className="font-medium text-charcoal-soft hover:underline underline-offset-4">
+            {siteConfig.author.name}
+          </Link>{" "}
+          · Publicado em <time dateTime={post.published}>{formatPostDate(post.published)}</time>
           {post.updated && (
             <>
               {" "}

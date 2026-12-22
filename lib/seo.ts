@@ -145,7 +145,11 @@ export function articleJsonLd(opts: {
     inLanguage: siteConfig.language,
     image: opts.image ? [absoluteUrl(opts.image), OG_IMAGE.url] : OG_IMAGE.url,
     isPartOf: { "@id": WEBSITE_ID },
-    author: org,
+    author: {
+      "@type": "Person",
+      name: siteConfig.author.name,
+      url: absoluteUrl(siteConfig.author.url),
+    },
     publisher: { ...org, logo: { "@type": "ImageObject", url: `${siteConfig.url}/logo.png` } },
   };
 }

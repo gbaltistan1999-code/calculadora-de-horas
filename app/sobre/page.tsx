@@ -69,6 +69,13 @@ export default function Page() {
         para mais detalhes.
       </p>
 
+      <h2 id="autor">Quem escreve</h2>
+      <p>
+        Os artigos do blog e as explicações das calculadoras são escritos por{" "}
+        <strong>{siteConfig.author.name}</strong>. Cada texto trabalhista indica as fontes oficiais consultadas, e as
+        regras de cálculo estão documentadas na página de <Link href="/metodologia">Metodologia</Link>.
+      </p>
+
       <h2>Correções e sugestões</h2>
       <p>
         Encontrou um erro de cálculo, uma informação desatualizada ou tem uma sugestão? Escreva pela página de{" "}

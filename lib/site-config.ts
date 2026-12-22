@@ -16,6 +16,12 @@ export const siteConfig = {
    * address, and no fake email is ever displayed.
    */
   contactEmail: null as string | null,
+  /**
+   * Named author of the site's articles and explanations. Shown on blog posts
+   * (byline + BlogPosting schema), the About and Methodology pages. Add a
+   * role or credential here only if it is real.
+   */
+  author: { name: "Ashfaq Ahmed", url: "/sobre#autor" },
   /** Google Search Console HTML-tag verification code (public, not a secret). */
   googleSiteVerification: "3ZmFTX_FjOBtBHg9IEHnVFvfFkJjxAgfDAqiWLKuIVg",
   /** Date the legal/content texts were last reviewed (DD/MM/AAAA). */

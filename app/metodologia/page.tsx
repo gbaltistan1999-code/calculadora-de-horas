@@ -125,6 +125,12 @@ export default function Page() {
         advogado, contador ou do RH. Veja também o <Link href="/aviso-legal">Aviso Legal</Link>.
       </p>
 
+      <h2>Autoria</h2>
+      <p>
+        Esta metodologia e os textos do site são escritos por{" "}
+        <Link href={siteConfig.author.url}>{siteConfig.author.name}</Link>.
+      </p>
+
       <h2>Fontes oficiais</h2>
       <p>As regras trabalhistas usadas nas calculadoras seguem o texto oficial publicado em planalto.gov.br:</p>
       <ul>
