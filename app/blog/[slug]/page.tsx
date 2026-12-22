@@ -51,6 +51,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           path,
           published: post.published,
           updated: post.updated,
+          image: post.cover.src,
         })}
       />
       <header className="mb-8 mt-5">

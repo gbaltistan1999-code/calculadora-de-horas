@@ -106,9 +106,9 @@ export function MonthStrip({ daily }: { daily: number | null }) {
   return (
     <section aria-labelledby="seu-mes" className="mt-4 rounded-2xl border border-sand-200 bg-paper p-4 sm:p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h3 id="seu-mes" className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-muted">
+        <h2 id="seu-mes" className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-muted">
           Seu mês em horas
-        </h3>
+        </h2>
         <p className="text-xs text-stone-muted">Média de {WORKING_DAYS} dias úteis; confira os dias do seu mês.</p>
       </div>
       <p className="num mt-2 text-lg text-charcoal-soft sm:text-xl">

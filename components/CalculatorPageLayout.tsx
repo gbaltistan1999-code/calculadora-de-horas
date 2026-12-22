@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
+import { getAllPosts, postPath } from "@/lib/blog";
 import { calculatorLinks } from "@/lib/site-config";
 import { webApplicationJsonLd } from "@/lib/seo";
 import { legalSources, type LegalSourceKey } from "@/data/legal-sources";
@@ -32,6 +33,8 @@ export function CalculatorPageLayout({
   const related = meta.related
     .map((p) => calculatorLinks.find((l) => l.href === p))
     .filter((l): l is (typeof calculatorLinks)[number] => !!l);
+  // Posts that list this calculator as related (newest first), so each new post links itself in.
+  const articles = getAllPosts().filter((p) => p.related.includes(meta.path));
 
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6">
@@ -111,6 +114,30 @@ export function CalculatorPageLayout({
           ))}
         </ul>
       </section>
+
+      {articles.length > 0 && (
+        <section aria-labelledby="artigos" className="mt-12">
+          <h2 id="artigos" className="text-2xl font-bold tracking-tight text-charcoal">
+            Artigos relacionados
+          </h2>
+          <ul className="mt-5 space-y-3">
+            {articles.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={postPath(p.slug)}
+                  className="group flex items-start justify-between gap-3 rounded-xl border border-sand-200 bg-paper p-4 hover:border-accent"
+                >
+                  <span>
+                    <span className="block font-semibold text-charcoal group-hover:text-accent">{p.title}</span>
+                    <span className="mt-1 block text-sm text-stone-muted">{p.description}</span>
+                  </span>
+                  <ArrowRight aria-hidden className="mt-1 h-4 w-4 shrink-0 text-accent" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mt-12 rounded-2xl bg-charcoal p-6 text-sand-100 sm:p-8">
         <h2 className="text-xl font-bold text-paper">Próximo passo</h2>

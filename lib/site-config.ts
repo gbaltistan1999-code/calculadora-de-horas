@@ -9,7 +9,7 @@ export const siteConfig = {
   locale: "pt_BR",
   language: "pt-BR",
   description:
-    "Calculadora de horas grátis: some e subtraia horas e minutos, veja o total em hora decimal e em reais. Rápida, sem cadastro e fácil de usar.",
+    "Calculadora de horas grátis: some e subtraia horas, calcule horas trabalhadas, horas extras, banco de horas e hora decimal. Rápida e sem cadastro.",
   /**
    * LAUNCH REQUIREMENT: set the owner's real contact email before going live.
    * While this is null the Contato page shows a visible notice instead of an
@@ -20,6 +20,16 @@ export const siteConfig = {
   googleSiteVerification: "3ZmFTX_FjOBtBHg9IEHnVFvfFkJjxAgfDAqiWLKuIVg",
   /** Date the legal/content texts were last reviewed (DD/MM/AAAA). */
   lastUpdated: "25/11/2026",
+  /**
+   * Sitemap <lastmod> (AAAA-MM-DD). Change a date only when that page's
+   * content changes meaningfully, not for design tweaks: Google trusts
+   * lastmod only while it stays accurate.
+   */
+  modified: {
+    home: "2026-12-23",
+    calculators: "2026-11-25",
+    legal: "2026-11-25",
+  },
 } as const;
 
 export type NavLink = { href: string; label: string; description: string };

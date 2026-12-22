@@ -39,13 +39,20 @@ const TABS: Tab[] = [
 
 /**
  * Homepage calculator panel (WAI-ARIA tabs). Desktop: vertical side menu;
- * mobile: horizontal, scrollable tab row on top. Every panel stays mounted
- * and is only hidden, so values typed in one tab survive a switch.
+ * mobile: horizontal, scrollable tab row on top. A panel is rendered the
+ * first time its tab opens (less HTML and hydration work on page load) and
+ * then stays mounted, only hidden, so values typed in it survive a switch.
  */
 export function HomeCalculatorTabs() {
   const uid = useId();
-  const [active, setActive] = useState(0);
+  const [active, setActiveState] = useState(0);
+  const [opened, setOpened] = useState<ReadonlySet<number>>(() => new Set([0]));
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function setActive(i: number) {
+    setActiveState(i);
+    setOpened((s) => (s.has(i) ? s : new Set(s).add(i)));
+  }
 
   function onKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
     const last = TABS.length - 1;
@@ -118,10 +125,14 @@ export function HomeCalculatorTabs() {
               aria-labelledby={`${uid}-tab-${t.key}`}
               hidden={i !== active}
             >
-              {t.key === "somar" && <HoursCalculator />}
-              {t.key === "trabalhadas" && <WorkedHoursCalculator enhanced />}
-              {t.key === "diferenca" && <TimeDifferenceCalculator />}
-              {t.key === "ponto" && <WorkedHoursCalculator initialMode="week" />}
+              {opened.has(i) && (
+                <>
+                  {t.key === "somar" && <HoursCalculator />}
+                  {t.key === "trabalhadas" && <WorkedHoursCalculator enhanced />}
+                  {t.key === "diferenca" && <TimeDifferenceCalculator />}
+                  {t.key === "ponto" && <WorkedHoursCalculator initialMode="week" />}
+                </>
+              )}
               {t.more && (
                 <p className="mt-3 px-2 pb-1 text-sm">
                   <Link

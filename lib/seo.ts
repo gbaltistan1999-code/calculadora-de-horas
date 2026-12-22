@@ -95,13 +95,31 @@ export function faqJsonLd(faqs: { question: string; answer: string }[]) {
   };
 }
 
+const ORG_ID = `${siteConfig.url}/#organization`;
+const WEBSITE_ID = `${siteConfig.url}/#website`;
+
+/** The site's publisher identity (name, logo); other schemas point to it by @id. */
+export function organizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: siteConfig.name,
+    url: absoluteUrl("/"),
+    logo: { "@type": "ImageObject", url: `${siteConfig.url}/logo.png` },
+    ...(siteConfig.contactEmail ? { email: siteConfig.contactEmail } : {}),
+  };
+}
+
 export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: siteConfig.name,
     url: absoluteUrl("/"),
     inLanguage: siteConfig.language,
+    publisher: { "@id": ORG_ID },
   };
 }
 
@@ -111,8 +129,10 @@ export function articleJsonLd(opts: {
   path: string;
   published: string;
   updated?: string;
+  /** Path of the post's cover image (listed before the shared share image). */
+  image?: string;
 }) {
-  const org = { "@type": "Organization", name: siteConfig.name, url: absoluteUrl("/") };
+  const org = { "@type": "Organization", "@id": ORG_ID, name: siteConfig.name, url: absoluteUrl("/") };
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -123,7 +143,8 @@ export function articleJsonLd(opts: {
     datePublished: opts.published,
     dateModified: opts.updated ?? opts.published,
     inLanguage: siteConfig.language,
-    image: OG_IMAGE.url,
+    image: opts.image ? [absoluteUrl(opts.image), OG_IMAGE.url] : OG_IMAGE.url,
+    isPartOf: { "@id": WEBSITE_ID },
     author: org,
     publisher: { ...org, logo: { "@type": "ImageObject", url: `${siteConfig.url}/logo.png` } },
   };

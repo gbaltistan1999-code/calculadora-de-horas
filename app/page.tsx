@@ -4,7 +4,8 @@ import { HomeCalculatorTabs } from "@/components/calculators/HomeCalculatorTabs"
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { homeFaqs } from "@/data/home";
-import { buildMetadata, webApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { formatPostDate, getAllPosts, postPath } from "@/lib/blog";
+import { buildMetadata, organizationJsonLd, webApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { calculatorLinks } from "@/lib/site-config";
 
 const TITLE = "Calculadora de Horas: Somar e Subtrair Horas e Minutos";
@@ -27,7 +28,11 @@ export default function HomePage() {
   return (
     <>
       <JsonLd
-        data={[websiteJsonLd(), webApplicationJsonLd({ name: "Calculadora de Horas", description: DESCRIPTION, path: "/" })]}
+        data={[
+          organizationJsonLd(),
+          websiteJsonLd(),
+          webApplicationJsonLd({ name: "Calculadora de Horas", description: DESCRIPTION, path: "/" }),
+        ]}
       />
       <div>
       <div className="mx-auto max-w-5xl px-4 pt-10 sm:px-6 sm:pt-14">
@@ -332,6 +337,36 @@ export default function HomePage() {
             longo de vários dias, a <Link href="/banco-de-horas">calculadora de banco de horas</Link> é mais prática.
           </p>
         </article>
+
+        <section aria-labelledby="do-blog" className="mt-14">
+          <h2 id="do-blog" className="text-2xl font-bold tracking-tight text-charcoal">
+            Do blog
+          </h2>
+          <p className="mt-2 text-charcoal-soft">Guias passo a passo para entender e conferir as suas contas.</p>
+          <ul className="mt-5 space-y-3">
+            {getAllPosts().map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={postPath(p.slug)}
+                  className="group flex items-start justify-between gap-3 rounded-xl border border-sand-200 bg-paper p-4 hover:border-accent"
+                >
+                  <span>
+                    <span className="block font-semibold text-charcoal group-hover:text-accent">{p.title}</span>
+                    <span className="mt-1 block text-xs text-stone-muted">
+                      <time dateTime={p.published}>{formatPostDate(p.published)}</time>
+                    </span>
+                  </span>
+                  <ArrowRight aria-hidden className="mt-1 h-4 w-4 shrink-0 text-accent" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm">
+            <Link href="/blog" className="font-medium text-accent underline underline-offset-2">
+              Ver todos os artigos
+            </Link>
+          </p>
+        </section>
 
         <Faq items={homeFaqs} />
 
