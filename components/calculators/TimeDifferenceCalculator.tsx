@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { formatClock, formatDecimal, formatHM, formatHMWords, formatInteger } from "@/lib/format";
 import { clockDifference, parseClockTime } from "@/lib/time";
-import { CalculatorCard, ErrorList, Field, normalizeClockInput, PrivacyNote, ResultPanel } from "./ui";
+import { CalculatorCard, CLOCK_LABEL, ErrorList, Field, normalizeClockInput, PrivacyNote, ResultPanel } from "./ui";
 
 export function TimeDifferenceCalculator() {
   const uid = useId();
@@ -41,10 +41,11 @@ export function TimeDifferenceCalculator() {
       <ResultPanel
         mainLabel="Diferença"
         main={diff !== null ? formatHM(diff) : null}
+        mainMinutes={diff}
         lines={
           diff !== null
             ? [
-                { label: "Formato hh:mm", value: formatClock(diff) },
+                { label: CLOCK_LABEL, value: formatClock(diff) },
                 { label: "Hora decimal", value: `${formatDecimal(diff / 60)} h` },
                 { label: "Total em minutos", value: `${formatInteger(diff)} min` },
               ]

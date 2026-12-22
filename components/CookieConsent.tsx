@@ -53,7 +53,7 @@ export function CookieConsent() {
   }
 
   const btnPrimary =
-    "inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-dark";
+    "inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark";
   const btnSecondary =
     "inline-flex min-h-11 items-center justify-center rounded-lg border border-sand-300 bg-paper px-4 text-sm font-semibold text-charcoal hover:bg-sand-100";
 

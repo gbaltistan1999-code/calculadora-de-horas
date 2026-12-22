@@ -2,11 +2,20 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
-import { formatClock, formatDecimal, formatHM, formatHMWords } from "@/lib/format";
+import { formatClock, formatDecimal, formatHM, formatHMWords, formatInteger } from "@/lib/format";
 import { workedMinutes } from "@/lib/labor";
 import { parseClockTime, parseDurationText } from "@/lib/time";
 import { Download } from "lucide-react";
-import { btnSecondary, CalculatorCard, ErrorList, Field, inputCls, normalizeClockInput, PrivacyNote, ResultPanel, Segmented } from "./ui";
+import { btnSecondary, CalculatorCard, CLOCK_LABEL, ErrorList, Field, inputCls, normalizeClockInput, PrivacyNote, ResultPanel, Segmented } from "./ui";
+import { MonthStrip, ShiftTimeline } from "./ShiftExtras";
+
+/** One-click shifts for the homepage panel. */
+const PRESETS: { label: string; row: DayRow }[] = [
+  { label: "Turno 8h", row: { entry: "08:00", exit: "17:00", brk: "01:00" } },
+  { label: "12x36", row: { entry: "07:00", exit: "19:00", brk: "01:00" } },
+  { label: "6x1", row: { entry: "08:00", exit: "16:20", brk: "01:00" } },
+  { label: "Noturno", row: { entry: "22:00", exit: "06:00", brk: "01:00" } },
+];
 
 type DayRow = { entry: string; exit: string; brk: string };
 const DAYS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
@@ -65,7 +74,17 @@ function downloadCsv(content: string, filename: string) {
   URL.revokeObjectURL(url);
 }
 
-export function WorkedHoursCalculator({ initialMode = "day" }: { initialMode?: "day" | "week" }) {
+/**
+ * `enhanced` (homepage panel only) adds shift presets, the 24-hour timeline,
+ * the "Seu mês em horas" strip and the night-panel result boxes to the day view.
+ */
+export function WorkedHoursCalculator({
+  initialMode = "day",
+  enhanced = false,
+}: {
+  initialMode?: "day" | "week";
+  enhanced?: boolean;
+}) {
   const uid = useId();
   const [mode, setMode] = useState<"day" | "week">(initialMode);
   const [day, setDay] = useState<DayRow>({ entry: "08:00", exit: "17:00", brk: "1:00" });
@@ -76,9 +95,46 @@ export function WorkedHoursCalculator({ initialMode = "day" }: { initialMode?: "
   if (mode === "day") {
     const c = calcDay(day);
     const note = breakNote(c);
+    const entry = parseClockTime(day.entry);
+    const sameTime = (a: string, b: string) => {
+      const x = parseDurationText(a);
+      const y = parseDurationText(b);
+      return x.ok && y.ok && x.minutes === y.minutes;
+    };
     return (
       <CalculatorCard title="Calculadora de horas trabalhadas">
         <ModeSwitch name={`${uid}-modo`} mode={mode} setMode={setMode} />
+        {enhanced && (
+          <div className="mt-5" role="group" aria-labelledby={`${uid}-presets`}>
+            <p id={`${uid}-presets`} className="mb-1.5 text-sm font-medium text-charcoal-soft">
+              Turnos prontos
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {PRESETS.map((p) => {
+                const active =
+                  sameTime(day.entry, p.row.entry) && sameTime(day.exit, p.row.exit) && sameTime(day.brk, p.row.brk);
+                return (
+                  <button
+                    key={p.label}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setDay(p.row)}
+                    className={`inline-flex min-h-11 flex-col items-start justify-center rounded-lg border px-3.5 py-1.5 text-left ${
+                      active
+                        ? "border-accent bg-accent-soft text-accent-dark"
+                        : "border-sand-300 bg-paper text-charcoal-soft hover:border-accent"
+                    }`}
+                  >
+                    <span className="text-sm font-semibold">{p.label}</span>
+                    <span className="num text-[11px] opacity-80">
+                      {p.row.entry}–{p.row.exit}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           <Field id={`${uid}-in`} label="Entrada" placeholder="08:00" inputMode="numeric" hint="Formato 24h (HH:MM)"
             value={day.entry} onChange={(e) => setDay({ ...day, entry: e.target.value })}
@@ -93,14 +149,22 @@ export function WorkedHoursCalculator({ initialMode = "day" }: { initialMode?: "
         <ResultPanel
           mainLabel="Horas trabalhadas no dia"
           main={c && c.ok ? formatHM(c.minutes) : null}
+          mainMinutes={c && c.ok ? c.minutes : null}
           lines={
             c && c.ok
-              ? [
-                  { label: "Formato hh:mm", value: formatClock(c.minutes) },
-                  { label: "Hora decimal", value: `${formatDecimal(c.minutes / 60)} h` },
-                  { label: "Período total", value: formatHM(c.span) },
-                  { label: "Intervalo descontado", value: formatHM(c.brk) },
-                ]
+              ? enhanced
+                ? [
+                    { label: "Período total", value: formatClock(c.span) },
+                    { label: "Pausa", value: formatClock(c.brk) },
+                    { label: "Decimal", value: `${formatDecimal(c.minutes / 60)} h` },
+                    { label: "Minutos", value: `${formatInteger(c.minutes)} min` },
+                  ]
+                : [
+                    { label: CLOCK_LABEL, value: formatClock(c.minutes) },
+                    { label: "Hora decimal", value: `${formatDecimal(c.minutes / 60)} h` },
+                    { label: "Período total", value: formatHM(c.span) },
+                    { label: "Intervalo descontado", value: formatHM(c.brk) },
+                  ]
               : []
           }
           explanation={
@@ -125,6 +189,8 @@ export function WorkedHoursCalculator({ initialMode = "day" }: { initialMode?: "
           copyText={c && c.ok ? `Horas trabalhadas: ${formatHM(c.minutes)} (${formatDecimal(c.minutes / 60)} h)` : ""}
           onReset={() => setDay({ entry: "", exit: "", brk: "" })}
         />
+        {enhanced && c && c.ok && entry.ok && <ShiftTimeline start={entry.minutes} span={c.span} brk={c.brk} />}
+        {enhanced && <MonthStrip daily={c && c.ok ? c.minutes : null} />}
         <PrivacyNote />
       </CalculatorCard>
     );
@@ -188,10 +254,11 @@ export function WorkedHoursCalculator({ initialMode = "day" }: { initialMode?: "
       <ResultPanel
         mainLabel="Total da semana"
         main={valid.length ? formatHM(total) : null}
+        mainMinutes={valid.length ? total : null}
         lines={
           valid.length
             ? [
-                { label: "Formato hh:mm", value: formatClock(total) },
+                { label: CLOCK_LABEL, value: formatClock(total) },
                 { label: "Hora decimal", value: `${formatDecimal(total / 60)} h` },
                 { label: "Dias trabalhados", value: String(valid.length) },
                 { label: "Média por dia", value: formatHM(Math.round(total / valid.length)) },

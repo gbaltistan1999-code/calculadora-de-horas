@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -15,6 +16,21 @@ export const metadata: Metadata = {
   verification: { google: siteConfig.googleSiteVerification },
 };
 
+// Self-hosted by next/font (no request to Google at runtime). Only the dark
+// homepage uses them, so they are not preloaded on every page.
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+  preload: false,
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+  preload: false,
+});
+
 export const viewport: Viewport = {
   themeColor: "#ffffff",
   width: "device-width",
@@ -23,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <a
           href="#conteudo"

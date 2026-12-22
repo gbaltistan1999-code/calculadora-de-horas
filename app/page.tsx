@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowLeftRight, ArrowRight, Briefcase, PiggyBank, ShieldCheck, TrendingUp } from "lucide-react";
+import type { Viewport } from "next";
+import { ArrowLeftRight, ArrowRight, Briefcase, Check, PiggyBank, ShieldCheck, TrendingUp, X } from "lucide-react";
 import { HomeCalculatorTabs } from "@/components/calculators/HomeCalculatorTabs";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -12,6 +13,12 @@ const DESCRIPTION =
   "Calculadora de horas grátis: some e subtraia horas, calcule horas trabalhadas, a diferença entre horários e a folha de ponto da semana. Sem cadastro.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/" });
+
+// Mobile browser bar matches the dark homepage.
+export const viewport: Viewport = { themeColor: "#0d1015" };
+
+/** "Outras calculadoras" on the homepage (worked hours already lives in the panel above). */
+const otherCalculators = calculatorLinks.filter((l) => l.href !== "/horas-trabalhadas");
 
 const quickLinks = [
   { href: "/horas-trabalhadas", label: "Horas trabalhadas", text: "Dia e semana, com intervalo", icon: Briefcase },
@@ -26,22 +33,63 @@ export default function HomePage() {
       <JsonLd
         data={[websiteJsonLd(), webApplicationJsonLd({ name: "Calculadora de Horas", description: DESCRIPTION, path: "/" })]}
       />
-      <div className="mx-auto max-w-3xl px-4 pt-8 sm:px-6 sm:pt-12">
-        <header className="mb-6">
-          <h1 className="text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">Calculadora de Horas</h1>
-          <p className="mt-3 text-lg leading-relaxed text-charcoal-soft">
+      {/* .theme-night switches the whole page (header and footer included) to the dark "Painel noturno" theme. */}
+      <div className="theme-night">
+      <div className="mx-auto max-w-5xl px-4 pt-10 sm:px-6 sm:pt-14">
+        <header className="mx-auto mb-8 max-w-3xl text-center">
+          <p className="num inline-block rounded-full border border-accent/40 bg-accent-soft px-3 py-1 text-xs font-semibold tracking-[0.12em] text-accent">
+            GRÁTIS · RÁPIDA · SEM CADASTRO
+          </p>
+          <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-charcoal sm:text-6xl">
+            Calculadora de Horas <span className="text-accent">sem erro de base 60</span>
+          </h1>
+          <p className="mt-5 text-lg leading-relaxed text-charcoal-soft">
             Some e subtraia horas e minutos, calcule as horas trabalhadas no dia, a diferença entre dois horários ou a
             folha de ponto da semana — sem erro de base 60.
           </p>
           <p className="mt-2 text-sm text-stone-muted">
-            Feita para quem confere o cartão de ponto, freelancers que cobram por hora, RH e estudantes.{" "}
-            <span className="font-medium">Grátis · Rápida · Sem cadastro</span>
+            Feita para quem confere o cartão de ponto, freelancers que cobram por hora, RH e estudantes.
           </p>
         </header>
 
         <HomeCalculatorTabs />
 
-        <nav aria-labelledby="acesso-rapido" className="mt-8">
+        <section aria-labelledby="base-60" className="mt-12">
+          <h2 id="base-60" className="text-2xl font-bold tracking-tight text-charcoal">
+            Uma hora tem 60 minutos, não 100
+          </h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+            <li className="rounded-2xl border border-danger/40 bg-paper p-5">
+              <p className="flex items-center gap-2 text-sm font-semibold text-danger">
+                <X aria-hidden className="h-4 w-4" /> Calculadora comum
+              </p>
+              <p className="num mt-3 text-xl text-charcoal-soft">
+                1.45 + 2.30 = <span className="font-bold text-danger line-through decoration-2">3.75</span>
+              </p>
+              <p className="mt-2 text-xs text-stone-muted">Conta em base 10, como se a hora tivesse 100 minutos.</p>
+            </li>
+            <li className="rounded-2xl border border-accent/50 bg-paper p-5">
+              <p className="flex items-center gap-2 text-sm font-semibold text-accent">
+                <Check aria-hidden className="h-4 w-4" /> Calculadora de Horas
+              </p>
+              <p className="num mt-3 text-xl text-charcoal-soft">
+                1:45 + 2:30 = <span className="font-bold text-accent">4:15</span>
+              </p>
+              <p className="mt-2 text-xs text-stone-muted">75 minutos viram 1 hora e 15 minutos.</p>
+            </li>
+            <li className="rounded-2xl border border-sand-200 bg-paper p-5">
+              <p className="flex items-center gap-2 text-sm font-semibold text-charcoal">
+                <ArrowLeftRight aria-hidden className="h-4 w-4 text-accent" /> Conversão
+              </p>
+              <p className="num mt-3 text-xl text-charcoal-soft">
+                8:30 = <span className="font-bold text-charcoal">8,5 h</span>
+              </p>
+              <p className="mt-2 text-xs text-stone-muted">30 minutos são meia hora: 30 ÷ 60 = 0,5.</p>
+            </li>
+          </ul>
+        </section>
+
+        <nav aria-labelledby="acesso-rapido" className="mt-12">
           <h2 id="acesso-rapido" className="text-sm font-semibold uppercase tracking-wide text-stone-muted">
             Acesso rápido
           </h2>
@@ -85,7 +133,9 @@ export default function HomePage() {
             </li>
           </ul>
         </aside>
+      </div>
 
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <article className="prose-content mt-14">
           <h2>Quatro calculadoras em um só lugar</h2>
           <p>Escolha a aba que corresponde à sua dúvida, logo acima:</p>
@@ -296,7 +346,7 @@ export default function HomePage() {
           </h2>
           <p className="mt-2 text-charcoal-soft">Ferramentas específicas para jornada, salário e conversões de tempo.</p>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-            {calculatorLinks.map((l) => (
+            {otherCalculators.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
@@ -308,7 +358,7 @@ export default function HomePage() {
                     </span>
                     <span className="mt-1 block text-sm text-stone-muted">{l.description}</span>
                   </span>
-                  <ArrowRight aria-hidden className="mt-1 h-4 w-4 shrink-0 text-stone-muted group-hover:text-accent" />
+                  <ArrowRight aria-hidden className="mt-1 h-5 w-5 shrink-0 text-accent transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </li>
             ))}
@@ -325,6 +375,7 @@ export default function HomePage() {
             <Link href="/horas-extras">calculadora de horas extras</Link>.
           </p>
         </section>
+      </div>
       </div>
     </>
   );

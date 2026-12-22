@@ -17,7 +17,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-6 inline-flex min-h-12 items-center rounded-lg bg-accent px-5 font-semibold text-white hover:bg-accent-dark"
+        className="mt-6 inline-flex min-h-12 items-center rounded-lg bg-accent px-5 font-semibold text-on-accent hover:bg-accent-dark"
       >
         Ir para a calculadora de horas
       </Link>

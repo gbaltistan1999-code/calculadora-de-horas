@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { HoursCalculator } from "./HoursCalculator";
 import { TimeDifferenceCalculator } from "./TimeDifferenceCalculator";
 import { WorkedHoursCalculator } from "./WorkedHoursCalculator";
+import { NightPanelContext } from "./ui";
 
 type Tab = {
   key: string;
@@ -37,8 +38,9 @@ const TABS: Tab[] = [
 ];
 
 /**
- * Homepage calculator switcher (WAI-ARIA tabs pattern). Every panel stays
- * mounted and is only hidden, so values typed in one tab survive a switch.
+ * Homepage calculator panel (WAI-ARIA tabs). Desktop: vertical side menu;
+ * mobile: horizontal, scrollable tab row on top. Every panel stays mounted
+ * and is only hidden, so values typed in one tab survive a switch.
  */
 export function HomeCalculatorTabs() {
   const uid = useId();
@@ -48,8 +50,9 @@ export function HomeCalculatorTabs() {
   function onKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
     const last = TABS.length - 1;
     let next: number | null = null;
-    if (e.key === "ArrowRight") next = active === last ? 0 : active + 1;
-    else if (e.key === "ArrowLeft") next = active === 0 ? last : active - 1;
+    // Both axes: the list is horizontal on mobile and vertical on desktop.
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = active === last ? 0 : active + 1;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = active === 0 ? last : active - 1;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = last;
     if (next === null) return;
@@ -59,66 +62,81 @@ export function HomeCalculatorTabs() {
   }
 
   return (
-    <div>
-      <div
-        role="tablist"
-        aria-label="Escolha a calculadora"
-        className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4"
-      >
-        {TABS.map((t, i) => {
-          const selected = i === active;
-          return (
-            <button
-              key={t.key}
-              ref={(el) => {
-                tabRefs.current[i] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`${uid}-tab-${t.key}`}
-              aria-selected={selected}
-              aria-controls={`${uid}-panel-${t.key}`}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => setActive(i)}
-              onKeyDown={onKeyDown}
-              className={`flex min-h-16 flex-col items-start justify-center rounded-xl border px-3 py-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                selected
-                  ? "border-accent bg-accent-soft text-accent-dark"
-                  : "border-sand-200 bg-paper text-charcoal hover:border-accent"
-              }`}
-            >
-              <span className="text-sm font-semibold sm:text-base">{t.label}</span>
-              <span className={`text-xs ${selected ? "text-accent-dark/80" : "text-stone-muted"}`}>{t.sub}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {TABS.map((t, i) => (
+    <NightPanelContext.Provider value={true}>
+      <div className="rounded-3xl border border-sand-200 bg-paper p-2 sm:p-3 md:grid md:grid-cols-[13.5rem_minmax(0,1fr)] md:gap-3">
         <div
-          key={t.key}
-          role="tabpanel"
-          id={`${uid}-panel-${t.key}`}
-          aria-labelledby={`${uid}-tab-${t.key}`}
-          hidden={i !== active}
+          role="tablist"
+          aria-label="Escolha a calculadora"
+          className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-2 md:mx-0 md:flex-col md:overflow-visible md:p-1"
         >
-          {t.key === "somar" && <HoursCalculator />}
-          {t.key === "trabalhadas" && <WorkedHoursCalculator />}
-          {t.key === "diferenca" && <TimeDifferenceCalculator />}
-          {t.key === "ponto" && <WorkedHoursCalculator initialMode="week" />}
-          {t.more && (
-            <p className="mt-3 text-sm">
-              <Link
-                href={t.more.href}
-                className="inline-flex items-center gap-1 font-medium text-accent underline underline-offset-2"
+          {TABS.map((t, i) => {
+            const selected = i === active;
+            return (
+              <button
+                key={t.key}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`${uid}-tab-${t.key}`}
+                aria-selected={selected}
+                aria-controls={`${uid}-panel-${t.key}`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActive(i)}
+                onKeyDown={onKeyDown}
+                className={`relative flex min-h-14 shrink-0 flex-col items-start justify-center rounded-xl px-4 py-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  selected ? "bg-sand-100 text-charcoal" : "text-charcoal-soft hover:bg-sand-100/60"
+                }`}
               >
-                {t.more.text}
-                <ArrowRight aria-hidden className="h-4 w-4" />
-              </Link>
-            </p>
-          )}
+                {/* Active marker: left bar on desktop, bottom bar on the mobile row. */}
+                <span
+                  aria-hidden
+                  className={`absolute rounded-full bg-accent max-md:inset-x-3 max-md:bottom-0 max-md:h-[3px] md:inset-y-2.5 md:left-0 md:w-[3px] ${
+                    selected ? "" : "hidden"
+                  }`}
+                />
+                <span className="whitespace-nowrap text-sm font-semibold">
+                  <span className={`num mr-1.5 ${selected ? "text-accent" : "text-stone-muted"}`}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span aria-hidden className="mr-1.5 text-stone-muted">·</span>
+                  {t.label}
+                </span>
+                <span className="hidden text-xs text-stone-muted md:block">{t.sub}</span>
+              </button>
+            );
+          })}
         </div>
-      ))}
-    </div>
+
+        <div className="min-w-0">
+          {TABS.map((t, i) => (
+            <div
+              key={t.key}
+              role="tabpanel"
+              id={`${uid}-panel-${t.key}`}
+              aria-labelledby={`${uid}-tab-${t.key}`}
+              hidden={i !== active}
+            >
+              {t.key === "somar" && <HoursCalculator />}
+              {t.key === "trabalhadas" && <WorkedHoursCalculator enhanced />}
+              {t.key === "diferenca" && <TimeDifferenceCalculator />}
+              {t.key === "ponto" && <WorkedHoursCalculator initialMode="week" />}
+              {t.more && (
+                <p className="mt-3 px-2 pb-1 text-sm">
+                  <Link
+                    href={t.more.href}
+                    className="inline-flex items-center gap-1 font-medium text-accent underline underline-offset-2"
+                  >
+                    {t.more.text}
+                    <ArrowRight aria-hidden className="h-4 w-4" />
+                  </Link>
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </NightPanelContext.Provider>
   );
 }

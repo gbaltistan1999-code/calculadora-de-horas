@@ -4,7 +4,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { formatBRL, formatClock, formatDecimal, formatHM, formatHMWords, formatInteger, moneyForMinutes } from "@/lib/format";
 import { hoursMinutesToMinutes, parseDecimal, sumDurations, type DurationEntry, type Operation } from "@/lib/time";
-import { btnPrimary, btnSecondary, CalculatorCard, ErrorList, Field, inputCls, PrivacyNote, ResultPanel } from "./ui";
+import { btnPrimary, btnSecondary, CalculatorCard, CLOCK_LABEL, ErrorList, Field, inputCls, PrivacyNote, ResultPanel } from "./ui";
 
 type Row = { key: number; op: Operation; hours: string; minutes: string };
 
@@ -46,7 +46,7 @@ export function HoursCalculator() {
 
   const lines = hasInput
     ? [
-        { label: "Formato hh:mm", value: formatClock(total) },
+        { label: CLOCK_LABEL, value: formatClock(total) },
         { label: "Hora decimal", value: `${formatDecimal(total / 60)} h` },
         { label: "Total em minutos", value: `${formatInteger(total)} min` },
         ...(money !== null ? [{ label: "Valor bruto estimado", value: formatBRL(money) }] : []),
@@ -215,6 +215,7 @@ export function HoursCalculator() {
           <ResultPanel
             mainLabel="Resultado"
             main={hasInput ? formatHM(total) : null}
+            mainMinutes={hasInput ? total : null}
             lines={lines}
             explanation={explanation}
             copyText={copyText}
