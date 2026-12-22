@@ -23,7 +23,8 @@ export function Faq({
         {items.map((f) => (
           <details key={f.question} className="group px-5 py-1">
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-charcoal [&::-webkit-details-marker]:hidden">
-              {f.question}
+              {/* Each question is an h3 under the section's h2, matching the FAQPage schema. */}
+              <h3 className="text-base font-semibold">{f.question}</h3>
               <span
                 aria-hidden
                 className="text-xl leading-none text-stone-muted transition-transform group-open:rotate-45"

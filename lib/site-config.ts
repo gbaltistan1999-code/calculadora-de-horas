@@ -69,6 +69,7 @@ export const calculatorLinks: NavLink[] = [
 
 export const legalLinks: { href: string; label: string }[] = [
   { href: "/sobre", label: "Sobre nós" },
+  { href: "/metodologia", label: "Metodologia" },
   { href: "/contato", label: "Contato" },
   { href: "/politica-de-privacidade", label: "Política de Privacidade" },
   { href: "/termos-de-uso", label: "Termos de Uso" },

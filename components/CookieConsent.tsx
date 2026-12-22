@@ -95,9 +95,10 @@ export function CookieConsent() {
         className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-sand-200 bg-paper p-0 text-charcoal shadow-xl backdrop:bg-charcoal/40"
       >
         <div className="p-6">
-          <h2 id="cookie-settings-title" className="text-lg font-bold">
+          {/* Not a heading: the dialog is UI, not page content, so it stays out of the page outline. */}
+          <p id="cookie-settings-title" className="text-lg font-bold">
             Configurações de cookies
-          </h2>
+          </p>
           <p className="mt-2 text-sm leading-relaxed text-charcoal-soft">
             Escolha quais categorias você permite. Você pode mudar ou retirar o consentimento a qualquer momento pelo
             link “Configurações de cookies” no rodapé.

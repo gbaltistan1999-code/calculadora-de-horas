@@ -17,6 +17,29 @@ export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, 
 /** "Outras calculadoras" on the homepage (worked hours already lives in the panel above). */
 const otherCalculators = calculatorLinks.filter((l) => l.href !== "/horas-trabalhadas");
 
+const audiences = [
+  {
+    title: "Quem bate ponto",
+    text: "Confira as horas do cartão de ponto, as horas extras e o saldo do banco de horas antes de fechar o mês.",
+  },
+  {
+    title: "RH e departamento pessoal",
+    text: "Faça conferências rápidas de jornadas e escalas. Para a folha oficial, use o sistema de folha de pagamento.",
+  },
+  {
+    title: "Freelancers e autônomos",
+    text: "Some as sessões de trabalho de um projeto e calcule o valor a cobrar pelo preço da sua hora.",
+  },
+  {
+    title: "Quem trabalha em escala",
+    text: "Plantões 12x36, escalas 6x1 e turnos noturnos que passam da meia-noite, com a linha do tempo de 24 horas.",
+  },
+  {
+    title: "Estudantes e concurseiros",
+    text: "Planeje e acompanhe horas de estudo, estágio ou atividades complementares sem errar a conta.",
+  },
+];
+
 const quickLinks = [
   { href: "/horas-trabalhadas", label: "Horas trabalhadas", text: "Dia e semana, com intervalo", icon: Briefcase },
   { href: "/horas-extras", label: "Horas extras", text: "Valor com 50%, 100% ou outro", icon: TrendingUp },
@@ -132,7 +155,57 @@ export default function HomePage() {
               substitui o cálculo oficial da folha de pagamento.
             </li>
           </ul>
+          <p className="mt-3">
+            <Link href="/metodologia" className="font-medium text-accent underline underline-offset-2">
+              Veja a metodologia completa e como os cálculos são verificados
+            </Link>
+          </p>
         </aside>
+
+        <section aria-labelledby="como-funciona" className="mt-12">
+          <h2 id="como-funciona" className="text-2xl font-bold tracking-tight text-charcoal">
+            Como funciona, em 3 passos
+          </h2>
+          <ol className="mt-5 grid gap-3 sm:grid-cols-3">
+            <li className="rounded-2xl border border-sand-200 bg-paper p-5">
+              <span className="num text-2xl font-bold text-accent">1</span>
+              <p className="mt-2 font-semibold text-charcoal">Escolha a ferramenta</p>
+              <p className="mt-1 text-sm text-stone-muted">
+                Somar horas, horas trabalhadas, diferença de horas ou folha de ponto, no menu da calculadora.
+              </p>
+            </li>
+            <li className="rounded-2xl border border-sand-200 bg-paper p-5">
+              <span className="num text-2xl font-bold text-accent">2</span>
+              <p className="mt-2 font-semibold text-charcoal">Digite os horários</p>
+              <p className="mt-1 text-sm text-stone-muted">
+                Por exemplo, entrada <span className="num">08:00</span>, saída <span className="num">17:00</span> e
+                pausa <span className="num">01:00</span>. Ou clique em um turno pronto.
+              </p>
+            </li>
+            <li className="rounded-2xl border border-sand-200 bg-paper p-5">
+              <span className="num text-2xl font-bold text-accent">3</span>
+              <p className="mt-2 font-semibold text-charcoal">Veja e use o resultado</p>
+              <p className="mt-1 text-sm text-stone-muted">
+                O total aparece na hora (<span className="num">08:00</span> trabalhadas, 8 h em decimal). Copie o
+                resultado ou baixe a semana em CSV.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="para-quem" className="mt-12">
+          <h2 id="para-quem" className="text-2xl font-bold tracking-tight text-charcoal">
+            Para quem é a calculadora
+          </h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {audiences.map((a) => (
+              <li key={a.title} className="rounded-2xl border border-sand-200 bg-paper p-5">
+                <p className="font-semibold text-charcoal">{a.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-stone-muted">{a.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
@@ -335,6 +408,48 @@ export default function HomePage() {
           <p>
             Comece com a jornada prevista (8h00) e subtraia o atraso (0h25): restam 7h35. Para acompanhar o saldo ao
             longo de vários dias, a <Link href="/banco-de-horas">calculadora de banco de horas</Link> é mais prática.
+          </p>
+
+          <h2>Exemplos com escalas de trabalho brasileiras</h2>
+          <p>
+            Veja quantas horas rendem as escalas mais comuns no Brasil. Todos os valores abaixo podem ser conferidos na
+            aba <strong>Horas trabalhadas</strong> e são verificados pelos testes automáticos do site.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Escala</th>
+                <th scope="col">Horário e pausa</th>
+                <th scope="col">Por dia</th>
+                <th scope="col">Por semana</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>5x2 — 44 horas</td><td>08:00–17:48, 1h</td><td>8h48</td><td>44h (5 dias)</td></tr>
+              <tr><td>6x1 — 44 horas</td><td>08:00–16:20, 1h</td><td>7h20</td><td>44h (6 dias)</td></tr>
+              <tr><td>5x2 — 42 horas</td><td>08:00–17:24, 1h</td><td>8h24</td><td>42h (5 dias)</td></tr>
+              <tr><td>5x2 — 40 horas</td><td>08:00–17:00, 1h</td><td>8h00</td><td>40h (5 dias)</td></tr>
+              <tr><td>12x36</td><td>07:00–19:00, 1h</td><td>11h00 por plantão</td><td>varia com o mês</td></tr>
+              <tr><td>Meio período</td><td>08:00–14:15, 15 min</td><td>6h00</td><td>30h (5 dias)</td></tr>
+            </tbody>
+          </table>
+          <p>
+            Com a Emenda Constitucional nº 141/2026, o limite da jornada normal cai de 44 para 42 e depois para 40 horas
+            semanais; por isso as linhas de 42 e 40 horas ajudam a comparar o antes e o depois. Na escala 12x36, o total
+            semanal muda conforme o número de plantões que caem em cada semana.
+          </p>
+          <div className="example">
+            <p>
+              <strong>Trabalho noturno:</strong> das 22:00 às 05:00 são 7 horas no relógio. Para trabalhadores urbanos,
+              a CLT considera a hora noturna de 52 minutos e 30 segundos, então essas 7 horas contam como{" "}
+              <strong>8 horas noturnas</strong>, com adicional de pelo menos 20%. Calcule o valor na{" "}
+              <Link href="/adicional-noturno">calculadora de adicional noturno</Link>.
+            </p>
+          </div>
+          <p>
+            Os intervalos da tabela seguem a regra geral da CLT (art. 71): pelo menos 1 hora para jornadas acima de 6
+            horas e 15 minutos para jornadas entre 4 e 6 horas. Convenções coletivas e contratos podem prever horários
+            diferentes; confira sempre a sua escala.
           </p>
         </article>
 

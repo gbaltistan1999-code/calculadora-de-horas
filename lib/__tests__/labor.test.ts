@@ -25,6 +25,39 @@ describe("workedMinutes", () => {
   });
 });
 
+// The "Escalas brasileiras" table on the homepage: every row must stay true.
+describe("Brazilian schedules shown on the homepage", () => {
+  const day = (s: number, e: number, brk: number) => {
+    const r = workedMinutes(s, e, brk);
+    if (!r.ok) throw new Error(r.error);
+    return r.minutes;
+  };
+  it("5x2 of 44h: 08:00–17:48, 1h break = 8h48/day = 44h/week", () => {
+    expect(day(hm(8, 0), hm(17, 48), 60)).toBe(hm(8, 48));
+    expect(day(hm(8, 0), hm(17, 48), 60) * 5).toBe(hm(44, 0));
+  });
+  it("6x1 of 44h: 08:00–16:20, 1h break = 7h20/day = 44h/week", () => {
+    expect(day(hm(8, 0), hm(16, 20), 60) * 6).toBe(hm(44, 0));
+  });
+  it("5x2 of 42h: 08:00–17:24, 1h break = 8h24/day = 42h/week", () => {
+    expect(day(hm(8, 0), hm(17, 24), 60) * 5).toBe(hm(42, 0));
+  });
+  it("5x2 of 40h: 08:00–17:00, 1h break = 8h/day = 40h/week", () => {
+    expect(day(hm(8, 0), hm(17, 0), 60) * 5).toBe(hm(40, 0));
+  });
+  it("12x36: 07:00–19:00, 1h break = 11h per shift", () => {
+    expect(day(hm(7, 0), hm(19, 0), 60)).toBe(hm(11, 0));
+  });
+  it("6h part-time: 08:00–14:15, 15 min break = 6h", () => {
+    expect(day(hm(8, 0), hm(14, 15), 15)).toBe(hm(6, 0));
+  });
+  it("night 22:00–05:00 = 7h real = 8h with the reduced night hour", () => {
+    const real = nightMinutesInShift(hm(22, 0), hm(5, 0), hm(22, 0), hm(5, 0));
+    expect(real).toBe(hm(7, 0));
+    expect(reducedNightMinutes(real)).toBe(hm(8, 0));
+  });
+});
+
 describe("overtime", () => {
   it("R$ 2.200 / 220 = R$ 10/h; 2h at 50% = R$ 30", () => {
     const rate = hourlyRateFromSalary(2200, 220);

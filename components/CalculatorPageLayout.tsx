@@ -52,7 +52,11 @@ export function CalculatorPageLayout({
         <p className="mt-4 rounded-lg border border-sand-200 bg-paper px-4 py-3 text-sm leading-relaxed text-stone-muted">
           <strong className="text-charcoal-soft">Estimativa informativa.</strong> Convenções e acordos coletivos,
           contratos de trabalho e categorias específicas (como rurais e domésticos) podem ter regras diferentes. Este
-          resultado não é orientação jurídica, contábil nem substitui a folha de pagamento oficial. Veja o{" "}
+          resultado não é orientação jurídica, contábil nem substitui a folha de pagamento oficial. Veja a{" "}
+          <Link href="/metodologia" className="text-accent underline underline-offset-2">
+            Metodologia
+          </Link>{" "}
+          e o{" "}
           <Link href="/aviso-legal" className="text-accent underline underline-offset-2">
             Aviso Legal
           </Link>

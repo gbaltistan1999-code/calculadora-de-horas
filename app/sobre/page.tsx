@@ -50,6 +50,10 @@ export default function Page() {
           editáveis, porque convenções coletivas e categorias específicas podem ter regras próprias.
         </li>
       </ul>
+      <p>
+        As fórmulas de cada calculadora, as regras de arredondamento e a forma de verificação estão descritas em
+        detalhe na página de <Link href="/metodologia">Metodologia</Link>.
+      </p>
 
       <h2>Privacidade</h2>
       <p>
