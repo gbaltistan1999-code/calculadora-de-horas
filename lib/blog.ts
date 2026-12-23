@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import ComoSomarHoras from "@/content/blog/como-somar-horas-e-minutos";
 import HoraDecimal from "@/content/blog/hora-decimal-o-que-e";
 import ComoCalcularHorasExtras from "@/content/blog/como-calcular-horas-extras";
+import BancoDeHorasComoFunciona from "@/content/blog/banco-de-horas-como-funciona";
 
 export type BlogPost = {
   slug: string;
@@ -62,6 +63,19 @@ const posts: BlogPost[] = [
       alt: "Barra de um dia com jornada de 8 horas e 1h30 de hora extra, e o cálculo 1,5 h × R$ 12 × 1,5 = R$ 27,00",
     },
     Content: ComoCalcularHorasExtras,
+  },
+  {
+    slug: "banco-de-horas-como-funciona",
+    title: "Banco de horas: como funciona e o que diz a CLT",
+    description:
+      "Entenda o banco de horas: prazos de compensação pela CLT, limite de 10 horas por dia, saldo negativo e o que acontece com as horas não compensadas.",
+    published: "2026-12-23",
+    related: ["/banco-de-horas", "/horas-extras", "/horas-trabalhadas"],
+    cover: {
+      src: "/blog/banco-de-horas-capa.svg",
+      alt: "Gráfico de saldo do banco de horas semana a semana: +3h, −0h30, +3h e −4h de folga, com saldo final de +1h30",
+    },
+    Content: BancoDeHorasComoFunciona,
   },
 ];
 

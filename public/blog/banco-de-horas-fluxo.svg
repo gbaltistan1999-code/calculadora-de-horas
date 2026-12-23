@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+  <rect width="1000" height="460" fill="#ffffff"/>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5a6a62"/>
+    </marker>
+  </defs>
+  <g text-anchor="middle">
+    <!-- Start -->
+    <rect x="30" y="170" width="230" height="120" rx="16" fill="#f3f6f4" stroke="#c5d1ca" stroke-width="2"/>
+    <text x="145" y="218" font-size="22" font-weight="700" fill="#10231b">Hora a mais</text>
+    <text x="145" y="250" font-size="17" fill="#5a6a62">além da jornada</text>
+
+    <!-- Credit -->
+    <rect x="330" y="170" width="230" height="120" rx="16" fill="#e3f3ea" stroke="#0b7350" stroke-width="2"/>
+    <text x="445" y="218" font-size="22" font-weight="700" fill="#075c40">Crédito no banco</text>
+    <text x="445" y="250" font-size="17" fill="#075c40">1 h = 1 h de folga*</text>
+
+    <!-- Within deadline -->
+    <rect x="640" y="60" width="330" height="120" rx="16" fill="#e3f3ea" stroke="#0b7350" stroke-width="2"/>
+    <text x="805" y="108" font-size="22" font-weight="700" fill="#075c40">Dentro do prazo</text>
+    <text x="805" y="140" font-size="17" fill="#075c40">vira folga ou saída mais cedo</text>
+
+    <!-- Expired -->
+    <rect x="640" y="280" width="330" height="120" rx="16" fill="#fdecea" stroke="#b4332a" stroke-width="2"/>
+    <text x="805" y="328" font-size="22" font-weight="700" fill="#b4332a">Prazo vencido ou rescisão</text>
+    <text x="805" y="360" font-size="17" fill="#b4332a">pago como hora extra (mín. 50%)</text>
+  </g>
+  <g stroke="#5a6a62" stroke-width="3" fill="none" marker-end="url(#seta)">
+    <line x1="264" y1="230" x2="324" y2="230"/>
+    <path d="M564 210 C600 210 600 120 634 120"/>
+    <path d="M564 250 C600 250 600 340 634 340"/>
+  </g>
+  <text x="500" y="440" font-size="16" fill="#5a6a62" text-anchor="middle">* Salvo outra proporção prevista na convenção coletiva. Prazos: 1 ano (coletivo), 6 meses (individual escrito), mesmo mês.</text>
+</svg>
