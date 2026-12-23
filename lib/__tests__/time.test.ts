@@ -7,6 +7,8 @@ import {
   parseDecimal,
   parseDurationText,
   parseIntegerField,
+  parseMinutesList,
+  splitDays,
   sumDurations,
 } from "../time";
 import { formatBRL, formatClock, formatDecimal, formatHM, formatHMWords, moneyForMinutes } from "../format";
@@ -112,4 +114,33 @@ describe("money", () => {
   });
   it("thousands separator", () => expect(formatBRL(1234.56)).toBe("R$ 1.234,56"));
   it("rounds half up", () => expect(formatBRL(0.125)).toBe("R$ 0,13"));
+});
+
+describe("minutes calculator", () => {
+  it("150 min = 2h30 = 2,5 h", () => {
+    const r = parseIntegerField("150", "Minutos");
+    expect(r.ok && formatHM(r.minutes)).toBe("2h30");
+    expect(r.ok && formatDecimal(r.minutes / 60)).toBe("2,5");
+  });
+  it("100 min = 1h40 (not 1h00)", () => expect(formatHM(100)).toBe("1h40"));
+  it("2h30 = 150 min", () => {
+    const r = parseDurationText("2h30");
+    expect(r.ok && r.minutes).toBe(150);
+  });
+  it("sums lists with any separator", () => {
+    for (const s of ["45 30 90", "45, 30, 90", "45 + 30 + 90", "45min 30 min 90 minutos"]) {
+      const r = parseMinutesList(s);
+      expect(r.ok && r.total).toBe(165);
+    }
+  });
+  it("rejects decimals and words in the list", () => {
+    expect(parseMinutesList("45 1,5").ok).toBe(true); // "1" and "5": comma is a separator
+    expect(parseMinutesList("45 abc").ok).toBe(false);
+    expect(parseMinutesList("45 -10").ok).toBe(false);
+    expect(parseMinutesList("   ").ok).toBe(false);
+  });
+  it("1 day = 1440 min; 1590 min = 1 dia e 2h30", () => {
+    expect(splitDays(1440)).toEqual({ days: 1, rest: 0 });
+    expect(splitDays(1590)).toEqual({ days: 1, rest: 150 });
+  });
 });

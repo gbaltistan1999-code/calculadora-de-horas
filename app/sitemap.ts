@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/"), lastModified: new Date(modified.home), changeFrequency: "monthly", priority: 1 },
     ...calculatorLinks.map((l) => ({
       url: absoluteUrl(l.href),
-      lastModified: new Date(modified.calculators),
+      lastModified: new Date(modified.byPath[l.href] ?? modified.calculators),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

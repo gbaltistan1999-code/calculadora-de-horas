@@ -62,9 +62,10 @@ export function SiteNav() {
             Calculadoras
             <ChevronDown aria-hidden className={`h-4 w-4 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
           </button>
-          {dropdownOpen && (
-            <ul
+          {/* Always in the HTML (only hidden when closed) so crawlers see every calculator link. */}
+          <ul
               id="menu-calculadoras"
+              hidden={!dropdownOpen}
               className="absolute right-0 top-full z-50 mt-2 w-80 rounded-xl border border-sand-200 bg-paper p-2 shadow-lg"
             >
               {calculatorLinks.map((l) => (
@@ -80,7 +81,6 @@ export function SiteNav() {
                 </li>
               ))}
             </ul>
-          )}
         </div>
         <Link
           href="/blog"

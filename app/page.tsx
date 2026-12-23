@@ -384,7 +384,9 @@ export default function HomePage() {
           </div>
           <p>
             Para converter em lote ou fazer o caminho inverso (decimal para horas), use o{" "}
-            <Link href="/converter-hora-decimal">conversor de hora decimal</Link>.
+            <Link href="/converter-hora-decimal">conversor de hora decimal</Link>. Se você tem um total só em minutos
+            (como 150 min) e quer saber quantas horas são, use a{" "}
+            <Link href="/calculadora-de-minutos">calculadora de minutos</Link>.
           </p>
 
           <h2>Exemplos práticos</h2>

@@ -35,6 +35,8 @@ export const siteConfig = {
     home: "2026-12-23",
     calculators: "2026-11-25",
     legal: "2026-11-25",
+    /** Pages whose content changed after the dates above. */
+    byPath: { "/calculadora-de-minutos": "2026-12-23" } as Record<string, string>,
   },
 } as const;
 
@@ -70,6 +72,11 @@ export const calculatorLinks: NavLink[] = [
     href: "/diferenca-entre-horarios",
     label: "Diferença entre horários",
     description: "Tempo entre dois horários, inclusive após a meia-noite.",
+  },
+  {
+    href: "/calculadora-de-minutos",
+    label: "Minutos",
+    description: "Converta minutos em horas, horas em minutos e some tempos.",
   },
 ];
 

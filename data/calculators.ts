@@ -175,7 +175,7 @@ export const decimalPage: CalculatorPageMeta = {
   shortName: "Converter hora decimal",
   intro:
     "Transforme horas e minutos em número decimal para multiplicar pelo valor da hora ou usar em planilhas — ou faça o caminho inverso.",
-  related: ["/horas-extras", "/banco-de-horas", "/horas-trabalhadas"],
+  related: ["/horas-extras", "/calculadora-de-minutos", "/horas-trabalhadas"],
   faqs: [
     {
       question: "Como transformar minutos em decimal?",
@@ -237,7 +237,48 @@ export const timeDiffPage: CalculatorPageMeta = {
   ],
 };
 
-export const calculatorPages = [workedHoursPage, overtimePage, timeBankPage, nightShiftPage, decimalPage, timeDiffPage];
+export const minutesPage: CalculatorPageMeta = {
+  path: "/calculadora-de-minutos",
+  title: "Calculadora de Minutos: Converter Minutos em Horas e Somar",
+  description:
+    "Converta minutos em horas (150 min = 2h30), horas em minutos e some vários tempos em minutos. Tabela de conversão e exemplos. Grátis e sem cadastro.",
+  h1: "Calculadora de Minutos",
+  shortName: "Calculadora de minutos",
+  intro:
+    "Transforme minutos em horas e minutos, horas em minutos ou some uma lista de tempos — sem o erro de base 60 da calculadora comum.",
+  related: ["/converter-hora-decimal", "/diferenca-entre-horarios", "/horas-trabalhadas"],
+  faqs: [
+    {
+      question: "Como converter minutos em horas?",
+      answer:
+        "Divida os minutos por 60. O resultado inteiro são as horas e o resto são os minutos. Exemplo: 150 ÷ 60 = 2 e sobram 30, então 150 minutos são 2h30.",
+    },
+    {
+      question: "90 minutos são quantas horas?",
+      answer: "90 minutos são 1 hora e 30 minutos (1h30), ou 1,5 hora em formato decimal.",
+    },
+    {
+      question: "100 minutos é 1 hora?",
+      answer:
+        "Não. Uma hora tem 60 minutos, então 100 minutos são 1 hora e 40 minutos (1h40), ou cerca de 1,67 hora em decimal.",
+    },
+    {
+      question: "Como converter horas em minutos?",
+      answer: "Multiplique as horas por 60 e some os minutos. Exemplo: 2h30 = 2 × 60 + 30 = 150 minutos.",
+    },
+    {
+      question: "Quantos minutos tem um dia?",
+      answer: "Um dia tem 24 horas × 60 minutos = 1.440 minutos. Uma semana tem 10.080 minutos.",
+    },
+    {
+      question: "Como somar vários tempos em minutos?",
+      answer:
+        "Some todos os minutos e depois converta o total em horas. Exemplo: 45 + 30 + 90 = 165 minutos = 2h45. Na calculadora, use o modo Somar minutos.",
+    },
+  ],
+};
+
+export const calculatorPages = [workedHoursPage, overtimePage, timeBankPage, nightShiftPage, decimalPage, timeDiffPage, minutesPage];
 
 export function getCalculatorPage(path: string): CalculatorPageMeta {
   const p = calculatorPages.find((c) => c.path === path);

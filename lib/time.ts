@@ -152,3 +152,32 @@ export function minutesToDecimalHours(total: number): number {
 export function decimalHoursToMinutes(hours: number): number {
   return Math.round(hours * 60 + (hours >= 0 ? 1e-9 : -1e-9));
 }
+
+/**
+ * A list of whole minutes ("45 30 90", "45, 30, 90" or "45 + 30 + 90";
+ * "min" suffixes allowed) -> each value and the total. Only whole,
+ * non-negative numbers: decimal commas would clash with comma separators.
+ */
+export function parseMinutesList(
+  raw: string,
+): { ok: true; values: number[]; total: number } | { ok: false; error: string } {
+  const cleaned = raw.toLowerCase().replace(/minutos?|min/g, " ");
+  const parts = cleaned.split(/[\s,;+]+/).filter(Boolean);
+  if (parts.length === 0) return { ok: false, error: "Digite pelo menos um valor em minutos." };
+  if (parts.length > 200) return { ok: false, error: "Use no máximo 200 valores." };
+  const values: number[] = [];
+  for (const p of parts) {
+    if (!/^\d+$/.test(p)) {
+      return { ok: false, error: `“${p}” não é um número inteiro de minutos. Separe os valores com espaço, vírgula ou +.` };
+    }
+    const n = Number(p);
+    if (n > 1_000_000) return { ok: false, error: `“${p}”: valor muito grande.` };
+    values.push(n);
+  }
+  return { ok: true, values, total: values.reduce((a, b) => a + b, 0) };
+}
+
+/** 1590 -> { days: 1, rest: 150 } (1 dia e 2h30). */
+export function splitDays(totalMinutes: number): { days: number; rest: number } {
+  return { days: Math.floor(totalMinutes / MINUTES_PER_DAY), rest: totalMinutes % MINUTES_PER_DAY };
+}
