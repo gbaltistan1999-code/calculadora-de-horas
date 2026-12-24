@@ -32,11 +32,15 @@ export const siteConfig = {
    * lastmod only while it stays accurate.
    */
   modified: {
-    home: "2026-12-23",
+    home: "2026-12-24",
     calculators: "2026-11-25",
     legal: "2026-11-25",
     /** Pages whose content changed after the dates above. */
-    byPath: { "/calculadora-de-minutos": "2026-12-23" } as Record<string, string>,
+    byPath: {
+      "/calculadora-de-minutos": "2026-12-23",
+      "/calculadora-de-ponto": "2026-12-24",
+      "/horas-trabalhadas": "2026-12-24",
+    } as Record<string, string>,
   },
 } as const;
 
@@ -47,6 +51,11 @@ export const calculatorLinks: NavLink[] = [
     href: "/horas-trabalhadas",
     label: "Horas trabalhadas",
     description: "Entrada, saída e intervalo, com total diário e semanal.",
+  },
+  {
+    href: "/calculadora-de-ponto",
+    label: "Calculadora de ponto",
+    description: "Quatro batidas por dia, saldo da semana e tolerância de 10 minutos.",
   },
   {
     href: "/horas-extras",

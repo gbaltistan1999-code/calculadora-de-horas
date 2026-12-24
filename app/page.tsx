@@ -228,7 +228,9 @@ export default function HomePage() {
             </li>
             <li>
               <strong>Folha de ponto</strong>: preencha os horários de segunda a domingo para ter o total da semana, a
-              média por dia e baixar tudo em CSV para abrir no Excel ou no Google Planilhas.
+              média por dia e baixar tudo em CSV para abrir no Excel ou no Google Planilhas. Se o seu cartão tem quatro
+              batidas por dia, use a <Link href="/calculadora-de-ponto">calculadora de ponto</Link>, que também mostra
+              o saldo e aplica a tolerância de 10 minutos.
             </li>
           </ul>
           <p>

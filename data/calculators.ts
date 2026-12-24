@@ -9,7 +9,7 @@ export const workedHoursPage: CalculatorPageMeta = {
   shortName: "Horas trabalhadas",
   intro:
     "Informe o horário de entrada, de saída e o intervalo para saber quantas horas você trabalhou no dia — ou preencha a semana inteira para ter o total semanal.",
-  related: ["/horas-extras", "/banco-de-horas", "/diferenca-entre-horarios"],
+  related: ["/calculadora-de-ponto", "/horas-extras", "/banco-de-horas"],
   faqs: [
     {
       question: "Como calcular as horas trabalhadas no dia?",
@@ -34,7 +34,7 @@ export const workedHoursPage: CalculatorPageMeta = {
     {
       question: "Os 5 minutos de tolerância do ponto são considerados?",
       answer:
-        "Não automaticamente. A CLT (art. 58, §1º) prevê que variações de até 5 minutos por marcação, com limite de 10 minutos por dia, não sejam descontadas nem contadas como hora extra. A calculadora mostra o tempo exato; aplique a tolerância conforme o seu caso.",
+        "Não nesta calculadora, que mostra o tempo exato. A CLT (art. 58, §1º) prevê que variações de até 5 minutos por marcação, com limite de 10 minutos por dia, não sejam descontadas nem contadas como hora extra. Para aplicar a tolerância automaticamente, use a calculadora de ponto.",
     },
   ],
 };
@@ -92,7 +92,7 @@ export const timeBankPage: CalculatorPageMeta = {
   shortName: "Banco de horas",
   intro:
     "Compare a jornada prevista com as horas realmente trabalhadas, dia a dia, e veja se o seu banco de horas está positivo (crédito) ou negativo (débito).",
-  related: ["/horas-trabalhadas", "/horas-extras", "/converter-hora-decimal"],
+  related: ["/calculadora-de-ponto", "/horas-extras", "/converter-hora-decimal"],
   faqs: [
     {
       question: "O que é banco de horas?",
@@ -278,7 +278,56 @@ export const minutesPage: CalculatorPageMeta = {
   ],
 };
 
-export const calculatorPages = [workedHoursPage, overtimePage, timeBankPage, nightShiftPage, decimalPage, timeDiffPage, minutesPage];
+export const pontoPage: CalculatorPageMeta = {
+  path: "/calculadora-de-ponto",
+  title: "Calculadora de Ponto: Some o Cartão de Ponto da Semana",
+  description:
+    "Digite as 4 batidas de cada dia e veja horas trabalhadas, saldo, horas extras e atrasos da semana, com a tolerância de 10 minutos da CLT. Grátis e sem cadastro.",
+  h1: "Calculadora de Ponto",
+  shortName: "Calculadora de ponto",
+  intro:
+    "Copie as batidas do seu cartão de ponto (entrada, saída para o intervalo, volta e saída) e confira o total de cada dia, o saldo da semana e quanto ficou de hora a mais ou a menos.",
+  related: ["/horas-extras", "/banco-de-horas", "/horas-trabalhadas"],
+  faqs: [
+    {
+      question: "Como calcular as horas do cartão de ponto?",
+      answer:
+        "Em cada dia, subtraia a entrada da saída para o intervalo e a volta do intervalo da saída, e some os dois períodos. Exemplo: 07:58 às 12:00 dá 4h02 e 13:00 às 17:05 dá 4h05, total de 8h07. Depois compare com a jornada prevista para saber se sobrou ou faltou tempo.",
+    },
+    {
+      question: "Quantos minutos de tolerância tem o ponto?",
+      answer:
+        "Pela CLT (art. 58, §1º), variações de até 5 minutos em cada marcação, com limite de 10 minutos por dia, não são descontadas nem pagas como hora extra. A calculadora aplica a regra pelo total do dia: diferenças de até 10 minutos ficam fora do saldo.",
+    },
+    {
+      question: "Se eu passar 15 minutos da jornada, contam só 5?",
+      answer:
+        "Não. Quando a variação passa do limite de 10 minutos no dia, o TST entende que conta o tempo inteiro, e não só o que excede (Súmula 366). Neste caso, os 15 minutos contam como hora a mais.",
+    },
+    {
+      question: "O atraso de um dia pode ser compensado com hora extra de outro?",
+      answer:
+        "Só se houver acordo de compensação ou banco de horas (CLT, art. 59). Sem acordo, as horas a mais são pagas como extras e os atrasos podem ser descontados separadamente. Por isso a calculadora mostra as horas a mais, as horas a menos e o saldo.",
+    },
+    {
+      question: "O intervalo de almoço conta como hora trabalhada?",
+      answer:
+        "Não. O intervalo para repouso e alimentação não entra na jornada (CLT, art. 71, §2º). A calculadora soma só o tempo entre a entrada e a saída para o intervalo e entre a volta e a saída.",
+    },
+    {
+      question: "Quantas horas de descanso deve haver entre um dia e outro?",
+      answer:
+        "No mínimo 11 horas seguidas entre o fim de uma jornada e o início da próxima (CLT, art. 66). A calculadora avisa quando o descanso entre dois dias preenchidos fica abaixo disso.",
+    },
+    {
+      question: "Quais empresas são obrigadas a ter controle de ponto?",
+      answer:
+        "Empresas com mais de 20 empregados devem registrar a entrada e a saída, em registro manual, mecânico ou eletrônico (CLT, art. 74, §2º). Também é permitido o ponto por exceção, em que só se anotam as horas fora do normal, se houver acordo individual escrito, convenção ou acordo coletivo (§4º).",
+    },
+  ],
+};
+
+export const calculatorPages = [workedHoursPage, pontoPage, overtimePage, timeBankPage, nightShiftPage, decimalPage, timeDiffPage, minutesPage];
 
 export function getCalculatorPage(path: string): CalculatorPageMeta {
   const p = calculatorPages.find((c) => c.path === path);

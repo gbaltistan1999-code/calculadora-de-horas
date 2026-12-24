@@ -5,6 +5,7 @@ import Link from "next/link";
 import { formatClock, formatDecimal, formatHM, formatHMWords, formatInteger } from "@/lib/format";
 import { workedMinutes } from "@/lib/labor";
 import { parseClockTime, parseDurationText } from "@/lib/time";
+import { downloadCsv } from "@/lib/csv";
 import { Download } from "lucide-react";
 import { btnSecondary, CalculatorCard, CLOCK_LABEL, ErrorList, Field, inputCls, normalizeClockInput, PrivacyNote, ResultPanel, Segmented } from "./ui";
 import { MonthStrip, ShiftTimeline } from "./ShiftExtras";
@@ -59,19 +60,6 @@ function weekCsv(week: DayRow[], calcs: DayCalc[], total: number): string {
   });
   lines.push(["Total da semana", "", "", "", formatClock(total), formatDecimal(total / 60)].join(";"));
   return lines.join("\r\n");
-}
-
-function downloadCsv(content: string, filename: string) {
-  // The BOM makes Excel read the file as UTF-8 (accents in "Terça", "Sábado").
-  const blob = new Blob(["\uFEFF" + content], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
 }
 
 /**

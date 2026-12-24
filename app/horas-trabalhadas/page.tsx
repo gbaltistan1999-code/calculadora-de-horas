@@ -106,6 +106,12 @@ export default function Page() {
         é a principal fonte de divergência com o espelho de ponto da empresa.
       </p>
 
+      <p>
+        Seu cartão tem quatro batidas por dia (entrada, saída e volta do almoço, saída)? A{" "}
+        <Link href="/calculadora-de-ponto">calculadora de ponto</Link> recebe as batidas direto, compara cada dia com a
+        jornada prevista e aplica a tolerância de 10 minutos da CLT.
+      </p>
+
       <h2>Erros comuns e limitações</h2>
       <ul>
         <li>
