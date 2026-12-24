@@ -3,6 +3,7 @@ import ComoSomarHoras from "@/content/blog/como-somar-horas-e-minutos";
 import HoraDecimal from "@/content/blog/hora-decimal-o-que-e";
 import ComoCalcularHorasExtras from "@/content/blog/como-calcular-horas-extras";
 import BancoDeHorasComoFunciona from "@/content/blog/banco-de-horas-como-funciona";
+import AdicionalNoturnoHoraReduzida from "@/content/blog/adicional-noturno-hora-reduzida";
 
 export type BlogPost = {
   slug: string;
@@ -76,6 +77,19 @@ const posts: BlogPost[] = [
       alt: "Gráfico de saldo do banco de horas semana a semana: +3h, −0h30, +3h e −4h de folga, com saldo final de +1h30",
     },
     Content: BancoDeHorasComoFunciona,
+  },
+  {
+    slug: "adicional-noturno-hora-reduzida",
+    title: "Adicional noturno: como calcular a hora reduzida (com exemplos)",
+    description:
+      "Aprenda a calcular o adicional noturno e a hora reduzida de 52min30s: tabela de conversão, exemplos em reais, hora extra noturna e regras do trabalho rural.",
+    published: "2026-12-24",
+    related: ["/adicional-noturno", "/horas-extras", "/horas-trabalhadas"],
+    cover: {
+      src: "/blog/adicional-noturno-capa.svg",
+      alt: "Relógio de 24 horas com o período das 22h às 5h destacado e o texto 7h de relógio = 8h noturnas",
+    },
+    Content: AdicionalNoturnoHoraReduzida,
   },
 ];
 
