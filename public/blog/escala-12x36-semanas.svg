@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+  <rect width="1200" height="520" fill="#f3f6f4"/>
+  <text x="242" y="70" font-size="24" font-weight="600" fill="#5a6a62" text-anchor="middle">Seg</text>
+  <text x="354" y="70" font-size="24" font-weight="600" fill="#5a6a62" text-anchor="middle">Ter</text>
+  <text x="466" y="70" font-size="24" font-weight="600" fill="#5a6a62" text-anchor="middle">Qua</text>
+  <text x="578" y="70" font-size="24" font-weight="600" fill="#5a6a62" text-anchor="middle">Qui</text>
+  <text x="690" y="70" font-size="24" font-weight="600" fill="#5a6a62" text-anchor="middle">Sex</text>
+  <text x="802" y="70" font-size="24" font-weight="600" fill="#5a6a62" text-anchor="middle">Sáb</text>
+  <text x="914" y="70" font-size="24" font-weight="600" fill="#5a6a62" text-anchor="middle">Dom</text>
+  <text x="60" y="162" font-size="26" font-weight="700" fill="#10231b">Semana 1</text>
+  <rect x="190" y="100" width="104" height="96" rx="12" fill="#0b7350" stroke="#0b7350" stroke-width="2"/>
+  <text x="242" y="146" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">12h</text>
+  <text x="242" y="174" font-size="18" fill="#e3f3ea" text-anchor="middle">07–19</text>
+  <rect x="302" y="100" width="104" height="96" rx="12" fill="#ffffff" stroke="#c5d1ca" stroke-width="2"/>
+  <text x="354" y="146" font-size="20" font-weight="700" fill="#5a6a62" text-anchor="middle">folga</text>
+  <rect x="414" y="100" width="104" height="96" rx="12" fill="#0b7350" stroke="#0b7350" stroke-width="2"/>
+  <text x="466" y="146" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">12h</text>
+  <text x="466" y="174" font-size="18" fill="#e3f3ea" text-anchor="middle">07–19</text>
+  <rect x="526" y="100" width="104" height="96" rx="12" fill="#ffffff" stroke="#c5d1ca" stroke-width="2"/>
+  <text x="578" y="146" font-size="20" font-weight="700" fill="#5a6a62" text-anchor="middle">folga</text>
+  <rect x="638" y="100" width="104" height="96" rx="12" fill="#0b7350" stroke="#0b7350" stroke-width="2"/>
+  <text x="690" y="146" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">12h</text>
+  <text x="690" y="174" font-size="18" fill="#e3f3ea" text-anchor="middle">07–19</text>
+  <rect x="750" y="100" width="104" height="96" rx="12" fill="#ffffff" stroke="#c5d1ca" stroke-width="2"/>
+  <text x="802" y="146" font-size="20" font-weight="700" fill="#5a6a62" text-anchor="middle">folga</text>
+  <rect x="862" y="100" width="104" height="96" rx="12" fill="#0b7350" stroke="#0b7350" stroke-width="2"/>
+  <text x="914" y="146" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">12h</text>
+  <text x="914" y="174" font-size="18" fill="#e3f3ea" text-anchor="middle">07–19</text>
+  <text x="990" y="146" font-size="26" font-weight="700" fill="#0b7350">4 plantões</text>
+  <text x="990" y="178" font-size="22" fill="#33443c">48 horas</text>
+  <text x="60" y="312" font-size="26" font-weight="700" fill="#10231b">Semana 2</text>
+  <rect x="190" y="250" width="104" height="96" rx="12" fill="#ffffff" stroke="#c5d1ca" stroke-width="2"/>
+  <text x="242" y="296" font-size="20" font-weight="700" fill="#5a6a62" text-anchor="middle">folga</text>
+  <rect x="302" y="250" width="104" height="96" rx="12" fill="#0b7350" stroke="#0b7350" stroke-width="2"/>
+  <text x="354" y="296" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">12h</text>
+  <text x="354" y="324" font-size="18" fill="#e3f3ea" text-anchor="middle">07–19</text>
+  <rect x="414" y="250" width="104" height="96" rx="12" fill="#ffffff" stroke="#c5d1ca" stroke-width="2"/>
+  <text x="466" y="296" font-size="20" font-weight="700" fill="#5a6a62" text-anchor="middle">folga</text>
+  <rect x="526" y="250" width="104" height="96" rx="12" fill="#0b7350" stroke="#0b7350" stroke-width="2"/>
+  <text x="578" y="296" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">12h</text>
+  <text x="578" y="324" font-size="18" fill="#e3f3ea" text-anchor="middle">07–19</text>
+  <rect x="638" y="250" width="104" height="96" rx="12" fill="#ffffff" stroke="#c5d1ca" stroke-width="2"/>
+  <text x="690" y="296" font-size="20" font-weight="700" fill="#5a6a62" text-anchor="middle">folga</text>
+  <rect x="750" y="250" width="104" height="96" rx="12" fill="#0b7350" stroke="#0b7350" stroke-width="2"/>
+  <text x="802" y="296" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">12h</text>
+  <text x="802" y="324" font-size="18" fill="#e3f3ea" text-anchor="middle">07–19</text>
+  <rect x="862" y="250" width="104" height="96" rx="12" fill="#ffffff" stroke="#c5d1ca" stroke-width="2"/>
+  <text x="914" y="296" font-size="20" font-weight="700" fill="#5a6a62" text-anchor="middle">folga</text>
+  <text x="990" y="296" font-size="26" font-weight="700" fill="#0b7350">3 plantões</text>
+  <text x="990" y="328" font-size="22" fill="#33443c">36 horas</text>
+  <text x="514.5" y="470" font-size="28" font-weight="700" fill="#10231b" text-anchor="middle">(48h + 36h) ÷ 2 = 42 horas por semana, em média</text>
+</svg>

@@ -4,6 +4,7 @@ import HoraDecimal from "@/content/blog/hora-decimal-o-que-e";
 import ComoCalcularHorasExtras from "@/content/blog/como-calcular-horas-extras";
 import BancoDeHorasComoFunciona from "@/content/blog/banco-de-horas-como-funciona";
 import AdicionalNoturnoHoraReduzida from "@/content/blog/adicional-noturno-hora-reduzida";
+import Escala12x36 from "@/content/blog/escala-12x36-como-funciona";
 
 export type BlogPost = {
   slug: string;
@@ -90,6 +91,19 @@ const posts: BlogPost[] = [
       alt: "Relógio de 24 horas com o período das 22h às 5h destacado e o texto 7h de relógio = 8h noturnas",
     },
     Content: AdicionalNoturnoHoraReduzida,
+  },
+  {
+    slug: "escala-12x36-como-funciona",
+    title: "Escala 12x36: como funciona, horas no mês e o que diz a CLT",
+    description:
+      "Entenda a escala 12x36: quantas horas dá por semana e por mês, intervalo, feriados, adicional noturno e hora extra no plantão, com exemplos e a regra da CLT.",
+    published: "2026-12-26",
+    related: ["/horas-trabalhadas", "/calculadora-de-ponto", "/adicional-noturno"],
+    cover: {
+      src: "/blog/escala-12x36-capa.svg",
+      alt: "Escala 12x36 representada como 12 horas de trabalho seguidas de 36 horas de descanso, com cerca de 15 plantões por mês",
+    },
+    Content: Escala12x36,
   },
 ];
 
