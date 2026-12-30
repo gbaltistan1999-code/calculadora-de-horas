@@ -98,6 +98,41 @@ export default function Page() {
         <strong>8h00</strong> para as 06:30 do dia seguinte.
       </p>
 
+      <h2>Conferindo o descanso entre dois turnos</h2>
+      <p>
+        Quem faz escalas ou troca de turno com frequência pode usar a mesma conta para saber se teve o descanso mínimo.
+        A CLT prevê pelo menos <strong>11 horas</strong> entre o fim de uma jornada e o começo da seguinte (art. 66).
+      </p>
+      <div className="example">
+        <p><strong>Exemplo</strong></p>
+        <p>Você saiu às 23:00 e precisa voltar às 08:00 do dia seguinte.</p>
+        <p>
+          De 23:00 às 08:00 são <strong>9 horas</strong>: 2 a menos que o mínimo.
+        </p>
+      </div>
+      <p>
+        Para conferir uma semana inteira de uma vez, a <Link href="/calculadora-de-ponto">calculadora de ponto</Link>{" "}
+        faz esse aviso automaticamente entre os dias preenchidos.
+      </p>
+
+      <h2>Viagens com fuso horário</h2>
+      <p>
+        Em um voo, a passagem mostra a saída no horário de uma cidade e a chegada no horário da outra. Subtrair os dois
+        direto dá a duração errada. Antes, coloque os dois horários no mesmo fuso.
+      </p>
+      <div className="example">
+        <p><strong>Exemplo: São Paulo → Lisboa, no inverno europeu</strong></p>
+        <p>Saída às 22:00 em São Paulo; chegada às 11:30 em Lisboa.</p>
+        <p>Nessa época, Lisboa está 3 horas à frente de Brasília. Então 11:30 em Lisboa são 08:30 em São Paulo.</p>
+        <p>
+          De 22:00 às 08:30: <strong>10h30</strong> de voo.
+        </p>
+      </div>
+      <p>
+        No verão europeu, a diferença para Lisboa passa a ser de 4 horas. Confira sempre o fuso das duas cidades na data
+        da viagem.
+      </p>
+
       <h2>Erros comuns e limitações</h2>
       <ul>
         <li>

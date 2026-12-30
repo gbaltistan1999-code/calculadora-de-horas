@@ -37,7 +37,9 @@ export const siteConfig = {
     legal: "2026-11-25",
     /** Pages whose content changed after the dates above. */
     byPath: {
-      "/calculadora-de-minutos": "2026-12-23",
+      "/calculadora-de-minutos": "2026-12-31",
+      "/diferenca-entre-horarios": "2026-12-31",
+      "/converter-hora-decimal": "2026-12-31",
       "/calculadora-de-ponto": "2026-12-24",
       "/horas-trabalhadas": "2026-12-24",
     } as Record<string, string>,

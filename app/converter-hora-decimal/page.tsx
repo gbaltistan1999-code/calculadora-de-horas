@@ -133,6 +133,23 @@ export default function Page() {
         decimais, digite 37,4 (24 ÷ 60 = 0,4).
       </p>
 
+      <h2>Cobrança em frações de hora</h2>
+      <p>
+        Advogados, consultores e outros profissionais que cobram por hora muitas vezes não faturam o minuto exato: eles
+        arredondam cada atividade para <strong>frações de 6 minutos</strong> (0,1 h) ou de <strong>15 minutos</strong>{" "}
+        (0,25 h). A regra deve estar no contrato, porque muda bastante o valor final.
+      </p>
+      <div className="example">
+        <p><strong>Exemplo: três ligações de 22, 8 e 47 minutos</strong></p>
+        <p>Tempo exato: 77 minutos ≈ 1,28 h.</p>
+        <p>Em frações de 6 minutos: 24 + 12 + 48 = 84 minutos = <strong>1,4 h</strong>.</p>
+        <p>Em frações de 15 minutos: 30 + 15 + 60 = 105 minutos = <strong>1,75 h</strong>.</p>
+      </div>
+      <p>
+        Se você é o cliente, peça o detalhamento em minutos e confira a regra de arredondamento. Se você é quem cobra,
+        deixe a fração combinada por escrito no orçamento.
+      </p>
+
       <h2>Erros comuns e limitações</h2>
       <ul>
         <li>

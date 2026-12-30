@@ -33,6 +33,7 @@ const posts: BlogPost[] = [
     description:
       "Entenda por que a calculadora comum erra ao somar horas e aprenda o método passo a passo para somar e subtrair horas e minutos, com exemplos.",
     published: "2026-11-29",
+    updated: "2026-12-31",
     related: ["/horas-trabalhadas", "/converter-hora-decimal"],
     cover: {
       src: "/blog/como-somar-horas-capa.svg",
@@ -46,6 +47,7 @@ const posts: BlogPost[] = [
     description:
       "Saiba o que é hora decimal, por que 1,5 hora é 1h30 e não 1h50, e como converter entre hh:mm e decimal para calcular salário e cobrar serviços.",
     published: "2026-11-29",
+    updated: "2026-12-31",
     related: ["/converter-hora-decimal", "/horas-extras"],
     cover: {
       src: "/blog/hora-decimal-capa.svg",

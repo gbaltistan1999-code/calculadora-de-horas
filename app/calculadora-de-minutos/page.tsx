@@ -109,6 +109,49 @@ export default function Page() {
         de atividade física equivale a 2h30.
       </p>
 
+      <h2>Como fazer a conta na calculadora do celular</h2>
+      <p>
+        A calculadora do celular não tem a função “resto”, mas dá para chegar lá em três passos. Veja com 150 minutos:
+      </p>
+      <ol>
+        <li>Divida por 60: 150 ÷ 60 = 2,5.</li>
+        <li>A parte inteira são as horas: <strong>2</strong>.</li>
+        <li>Multiplique o que sobrou depois da vírgula por 60: 0,5 × 60 = <strong>30</strong> minutos.</li>
+      </ol>
+      <p>
+        Resultado: 2h30. O cuidado é não parar no passo 1: “2,5” não quer dizer 2 horas e 5 minutos, e sim 2 horas e
+        meia.
+      </p>
+
+      <h2>Minutos no trabalho: atrasos, tolerância e deslocamento</h2>
+      <p>
+        No trabalho, os minutos pequenos são os que mais somem da conta, justamente porque parecem não importar. Três
+        situações comuns:
+      </p>
+      <ul>
+        <li>
+          <strong>Atrasos repetidos.</strong> Chegar 7 minutos atrasado em 4 dias dá 28 minutos no mês. Pela CLT,
+          variações de até 5 minutos por marcação, com limite de 10 por dia, não são descontadas; acima disso, conta o
+          tempo inteiro. A <Link href="/calculadora-de-ponto">calculadora de ponto</Link> aplica essa regra por você.
+        </li>
+        <li>
+          <strong>Deslocamento.</strong> 50 minutos por dia entre ida e volta, em 22 dias úteis, somam 1.100 minutos:{" "}
+          <strong>18h20</strong> no mês, mais do que dois dias inteiros de trabalho de 8 horas.
+        </li>
+        <li>
+          <strong>Pausas curtas.</strong> Cinco pausas de 10 minutos somam 50 minutos. Se o seu ponto mostra menos horas
+          do que você esperava, vale somar essas pausas e conferir.
+        </li>
+      </ul>
+
+      <h2>Carga horária de cursos e aulas gravadas</h2>
+      <p>
+        Cursos online costumam informar a duração de cada vídeo em minutos, e o certificado pede a carga horária em
+        horas. Um curso com 40 vídeos de 12 minutos tem 40 × 12 = 480 minutos, ou seja, <strong>8 horas</strong>. Se os
+        vídeos têm durações diferentes, cole todas na opção <strong>Somar minutos</strong>, separadas por espaço, e a
+        calculadora mostra o total em horas.
+      </p>
+
       <h2>Minutos, horas, dias e segundos</h2>
       <ul>
         <li>1 hora = 60 minutos = 3.600 segundos</li>
