@@ -83,7 +83,7 @@ const posts: BlogPost[] = [
   },
   {
     slug: "adicional-noturno-hora-reduzida",
-    title: "Adicional noturno: como calcular a hora reduzida (com exemplos)",
+    title: "Adicional noturno: como calcular a hora reduzida",
     description:
       "Aprenda a calcular o adicional noturno e a hora reduzida de 52min30s: tabela de conversão, exemplos em reais, hora extra noturna e regras do trabalho rural.",
     published: "2026-12-24",

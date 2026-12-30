@@ -15,7 +15,7 @@ export const siteConfig = {
    * While this is null the Contato page shows a visible notice instead of an
    * address, and no fake email is ever displayed.
    */
-  contactEmail: null as string | null,
+  contactEmail: "alyihmed1999@gmail.com" as string | null,
   /**
    * Named author of the site's articles and explanations. Shown on blog posts
    * (byline + BlogPosting schema), the About and Methodology pages. Add a
@@ -40,6 +40,7 @@ export const siteConfig = {
       "/calculadora-de-minutos": "2026-12-31",
       "/diferenca-entre-horarios": "2026-12-31",
       "/converter-hora-decimal": "2026-12-31",
+      "/contato": "2026-12-31",
       "/calculadora-de-ponto": "2026-12-24",
       "/horas-trabalhadas": "2026-12-24",
     } as Record<string, string>,

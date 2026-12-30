@@ -6,7 +6,8 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata = buildMetadata({
   title: "Contato | Calculadora de Horas",
-  description: "Fale com o Calculadora de Horas para relatar erros, sugerir melhorias ou tirar dúvidas sobre o site.",
+  description:
+    "Fale com o Calculadora de Horas por e-mail: relate um erro de cálculo, sugira uma nova calculadora ou tire dúvidas sobre o uso do site.",
   path: "/contato",
 });
 

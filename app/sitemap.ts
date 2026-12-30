@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...legalLinks.map((l) => ({
       url: absoluteUrl(l.href),
-      lastModified: new Date(modified.legal),
+      lastModified: new Date(modified.byPath[l.href] ?? modified.legal),
       changeFrequency: "yearly" as const,
       priority: 0.3,
     })),
