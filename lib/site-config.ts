@@ -32,7 +32,7 @@ export const siteConfig = {
    * lastmod only while it stays accurate.
    */
   modified: {
-    home: "2026-12-24",
+    home: "2026-12-31",
     calculators: "2026-11-25",
     legal: "2026-11-25",
     /** Pages whose content changed after the dates above. */
