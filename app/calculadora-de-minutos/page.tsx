@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogFigure } from "@/components/BlogFigure";
 import { CalculatorPageLayout } from "@/components/CalculatorPageLayout";
 import { MinutesCalculator } from "@/components/calculators/MinutesCalculator";
 import { minutesPage as meta } from "@/data/calculators";
@@ -37,6 +38,14 @@ export default function Page() {
           Resultado: <strong>2 horas e 30 minutos (2h30)</strong>.
         </p>
       </div>
+
+            <BlogFigure
+        src="/ilustracoes/calculadora-de-minutos.svg"
+        alt="150 minutos divididos em dois blocos de 60 minutos e um de 30 minutos, que somam 2 horas e 30 minutos, ou 2,5 horas"
+        caption="Cada 60 minutos formam uma hora; o que sobra continua como minutos."
+        width={1200}
+        height={420}
+      />
 
       <h2>Como converter horas em minutos</h2>
       <p>

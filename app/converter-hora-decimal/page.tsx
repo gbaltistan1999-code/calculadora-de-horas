@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogFigure } from "@/components/BlogFigure";
 import { CalculatorPageLayout } from "@/components/CalculatorPageLayout";
 import { DecimalConverter } from "@/components/calculators/DecimalConverter";
 import { decimalPage as meta } from "@/data/calculators";
@@ -61,6 +62,14 @@ export default function Page() {
         <p>7h20 → 20 ÷ 60 = 0,333... → <strong>≈ 7,33 h</strong></p>
         <p>0h06 → 6 ÷ 60 = 0,1 → <strong>0,1 h</strong></p>
       </div>
+
+            <BlogFigure
+        src="/ilustracoes/converter-hora-decimal.svg"
+        alt="Régua de 0 a 60 minutos com a hora decimal correspondente: 12 minutos são 0,20; 20 minutos 0,33; 30 minutos 0,50; 45 minutos 0,75 e 60 minutos 1,00"
+        caption="Cada ponto da régua mostra os minutos e o valor em hora decimal."
+        width={1200}
+        height={400}
+      />
 
       <h2>Como converter decimal em horas e minutos</h2>
       <p>

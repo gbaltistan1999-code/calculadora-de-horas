@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+  <rect width="1200" height="460" fill="#f3f6f4"/>
+  <text x="100" y="70" font-size="30" font-weight="700" fill="#10231b">As 4 batidas de um dia no cartão de ponto</text>
+  <rect x="100" y="110" width="214" height="110" rx="12" fill="#ffffff" stroke="#c5d1ca" stroke-width="2"/>
+  <text x="207" y="150" font-size="20" font-weight="500" fill="#5a6a62" text-anchor="middle">Entrada</text>
+  <text x="207" y="196" font-size="34" font-weight="700" fill="#10231b" text-anchor="middle">07:58</text>
+  <rect x="362" y="110" width="214" height="110" rx="12" fill="#ffffff" stroke="#c5d1ca" stroke-width="2"/>
+  <text x="469" y="150" font-size="20" font-weight="500" fill="#5a6a62" text-anchor="middle">Saída intervalo</text>
+  <text x="469" y="196" font-size="34" font-weight="700" fill="#10231b" text-anchor="middle">12:00</text>
+  <rect x="624" y="110" width="214" height="110" rx="12" fill="#ffffff" stroke="#c5d1ca" stroke-width="2"/>
+  <text x="731" y="150" font-size="20" font-weight="500" fill="#5a6a62" text-anchor="middle">Volta intervalo</text>
+  <text x="731" y="196" font-size="34" font-weight="700" fill="#10231b" text-anchor="middle">13:00</text>
+  <rect x="886" y="110" width="214" height="110" rx="12" fill="#ffffff" stroke="#c5d1ca" stroke-width="2"/>
+  <text x="993" y="150" font-size="20" font-weight="500" fill="#5a6a62" text-anchor="middle">Saída</text>
+  <text x="993" y="196" font-size="34" font-weight="700" fill="#10231b" text-anchor="middle">17:30</text>
+  <rect x="100" y="250" width="476" height="64" rx="12" fill="#0b7350"/>
+  <text x="338" y="292" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">Manhã: 4h02</text>
+  <rect x="624" y="250" width="476" height="64" rx="12" fill="#0b7350"/>
+  <text x="862" y="292" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">Tarde: 4h30</text>
+  <rect x="100" y="345" width="1000" height="80" rx="12" fill="#e3f3ea" stroke="#0b7350" stroke-width="2"/>
+  <text x="600" y="396" font-size="28" font-weight="700" fill="#0b7350" text-anchor="middle">Total 8h32 · jornada 8h24 · +0h08 fica na tolerância</text>
+</svg>

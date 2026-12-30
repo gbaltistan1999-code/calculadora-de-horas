@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogFigure } from "@/components/BlogFigure";
 import { CalculatorPageLayout } from "@/components/CalculatorPageLayout";
 import { TimeDifferenceCalculator } from "@/components/calculators/TimeDifferenceCalculator";
 import { timeDiffPage as meta } from "@/data/calculators";
@@ -53,6 +54,14 @@ export default function Page() {
           Até a meia-noite: 0h30. Depois: 7h15. Total: <strong>7h45</strong>.
         </p>
       </div>
+
+            <BlogFigure
+        src="/ilustracoes/diferenca-entre-horarios.svg"
+        alt="Período das 22:00 às 06:00 dividido na meia-noite: 2 horas antes e 6 horas depois, totalizando 8 horas"
+        caption="Quando o período passa da meia-noite, some o tempo até 24:00 com o tempo depois dela."
+        width={1200}
+        height={430}
+      />
 
       <h2>Exemplos de uso no dia a dia</h2>
       <table>

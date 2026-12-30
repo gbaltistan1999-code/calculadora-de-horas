@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BlogFigure } from "@/components/BlogFigure";
 import { ArrowLeftRight, ArrowRight, Briefcase, Check, PiggyBank, ShieldCheck, TrendingUp, X } from "lucide-react";
 import { HomeCalculatorTabs } from "@/components/calculators/HomeCalculatorTabs";
 import { Faq } from "@/components/Faq";
@@ -22,22 +23,32 @@ const otherCalculators = calculatorLinks.filter((l) => l.href !== "/horas-trabal
 const audiences = [
   {
     title: "Quem bate ponto",
+    image: "/ilustracoes/publico-ponto.svg",
+    imageAlt: "Cartão de ponto com relógio",
     text: "Confira as horas do cartão de ponto, as horas extras e o saldo do banco de horas antes de fechar o mês.",
   },
   {
     title: "RH e departamento pessoal",
+    image: "/ilustracoes/publico-rh.svg",
+    imageAlt: "Prancheta com lista de conferência marcada",
     text: "Faça conferências rápidas de jornadas e escalas. Para a folha oficial, use o sistema de folha de pagamento.",
   },
   {
     title: "Freelancers e autônomos",
+    image: "/ilustracoes/publico-freelancer.svg",
+    imageAlt: "Notebook ao lado de uma moeda com R$",
     text: "Some as sessões de trabalho de um projeto e calcule o valor a cobrar pelo preço da sua hora.",
   },
   {
     title: "Quem trabalha em escala",
+    image: "/ilustracoes/publico-escala.svg",
+    imageAlt: "Sol e lua lado a lado, com as marcações 12h e 36h da escala",
     text: "Plantões 12x36, escalas 6x1 e turnos noturnos que passam da meia-noite, com a linha do tempo de 24 horas.",
   },
   {
     title: "Estudantes e concurseiros",
+    image: "/ilustracoes/publico-estudantes.svg",
+    imageAlt: "Pilha de livros e uma ampulheta",
     text: "Planeje e acompanhe horas de estudo, estágio ou atividades complementares sem errar a conta.",
   },
 ];
@@ -78,6 +89,29 @@ export default function HomePage() {
         </header>
 
         <HomeCalculatorTabs />
+
+        <figure className="mt-12">
+          <Image
+            src="/ilustracoes/home-ferramentas.svg"
+            alt="As quatro ferramentas da calculadora em volta de um relógio colorido: somar horas (1:45 + 2:30 = 4:15), horas trabalhadas (08:00 às 17:00 menos 1h = 8h00), diferença de horas (22:00 a 06:00 = 8h00) e folha de ponto (5 dias de 8h = 40h00)"
+            width={1200}
+            height={560}
+            unoptimized
+            className="hidden h-auto w-full rounded-3xl sm:block"
+          />
+          {/* Taller version with larger text for phones; only one of the two is displayed. */}
+          <Image
+            src="/ilustracoes/home-ferramentas-celular.svg"
+            alt="As quatro ferramentas da calculadora abaixo de um relógio colorido: somar horas (1:45 + 2:30 = 4:15), horas trabalhadas (8h00), diferença de horas (22:00 a 06:00 = 8h00) e folha de ponto (40h00)"
+            width={600}
+            height={820}
+            unoptimized
+            className="mx-auto h-auto w-full max-w-sm rounded-3xl sm:hidden"
+          />
+          <figcaption className="mt-2 text-center text-sm text-stone-muted">
+            Quatro calculadoras em um só painel, todas em base 60.
+          </figcaption>
+        </figure>
 
         <section aria-labelledby="base-60" className="mt-12">
           <h2 id="base-60" className="text-2xl font-bold tracking-tight text-charcoal">
@@ -202,6 +236,7 @@ export default function HomePage() {
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {audiences.map((a) => (
               <li key={a.title} className="rounded-2xl border border-sand-200 bg-paper p-5">
+                <Image src={a.image} alt={a.imageAlt} width={240} height={150} unoptimized className="mb-4 h-auto w-full rounded-xl" />
                 <p className="font-semibold text-charcoal">{a.title}</p>
                 <p className="mt-1 text-sm leading-relaxed text-stone-muted">{a.text}</p>
               </li>
@@ -300,6 +335,14 @@ export default function HomePage() {
               Resultado: 6h + 2h05 = <strong>8h05</strong>.
             </p>
           </div>
+
+          <BlogFigure
+            src="/ilustracoes/somar-horas.svg"
+            alt="Soma armada de 3h45 + 2h30 + 1h50: as horas dão 6h e os minutos 125, que viram 2h05, com resultado de 8h05"
+            caption="Some horas e minutos em colunas separadas e transforme cada 60 minutos em 1 hora."
+            width={1200}
+            height={500}
+          />
 
           <h2>Como subtrair horas manualmente</h2>
           <p>

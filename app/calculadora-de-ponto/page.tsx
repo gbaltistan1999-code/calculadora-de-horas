@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogFigure } from "@/components/BlogFigure";
 import { CalculatorPageLayout } from "@/components/CalculatorPageLayout";
 import { PontoCalculator } from "@/components/calculators/PontoCalculator";
 import { pontoPage as meta } from "@/data/calculators";
@@ -119,6 +120,14 @@ export default function Page() {
         Para entender por quê, veja o guia{" "}
         <Link href="/blog/como-somar-horas-e-minutos">como somar horas e minutos sem errar</Link>.
       </p>
+
+            <BlogFigure
+        src="/ilustracoes/calculadora-de-ponto.svg"
+        alt="Cartão de ponto com as batidas 07:58, 12:00, 13:00 e 17:30: manhã de 4h02 e tarde de 4h30, total de 8h32 para uma jornada de 8h24"
+        caption="As quatro batidas formam dois períodos; a diferença de 8 minutos para a jornada fica dentro da tolerância."
+        width={1200}
+        height={460}
+      />
 
       <h2>A tolerância de 5 e 10 minutos</h2>
       <p>

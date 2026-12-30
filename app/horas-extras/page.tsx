@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogFigure } from "@/components/BlogFigure";
 import { CalculatorPageLayout } from "@/components/CalculatorPageLayout";
 import { OvertimeCalculator } from "@/components/calculators/OvertimeCalculator";
 import { overtimePage as meta } from "@/data/calculators";
@@ -66,6 +67,14 @@ export default function Page() {
         Repare que 4h20 vira 4,3333 h, e não 4,20. Multiplicar o número “4,20” daria R$ 151,20, R$ 4,80 a menos. Veja
         por que no <Link href="/converter-hora-decimal">conversor de horas em decimal</Link>.
       </p>
+
+            <BlogFigure
+        src="/ilustracoes/horas-extras.svg"
+        alt="Comparação do valor de uma hora com hora normal de R$ 10,00: R$ 15,00 com adicional de 50% e R$ 20,00 com adicional de 100%"
+        caption="Com hora normal de R$ 10,00, a hora extra vale R$ 15,00 com 50% e R$ 20,00 com 100%."
+        width={1200}
+        height={440}
+      />
 
       <h2>Exemplo completo de um mês com dois percentuais</h2>
       <p>

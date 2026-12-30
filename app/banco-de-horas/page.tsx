@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogFigure } from "@/components/BlogFigure";
 import { CalculatorPageLayout } from "@/components/CalculatorPageLayout";
 import { TimeBankCalculator } from "@/components/calculators/TimeBankCalculator";
 import { timeBankPage as meta } from "@/data/calculators";
@@ -66,6 +67,14 @@ export default function Page() {
           em <strong>+2h00</strong>.
         </p>
       </div>
+
+            <BlogFigure
+        src="/ilustracoes/banco-de-horas.svg"
+        alt="Lançamentos de uma semana no banco de horas: segunda +1h00, quarta −0h30 e sexta +0h45, com saldo de +1h15"
+        caption="Horas a mais entram como crédito, horas a menos como débito; o saldo é a soma dos dois."
+        width={1200}
+        height={470}
+      />
 
       <h2>Como acompanhar o banco de horas ao longo do mês</h2>
       <p>

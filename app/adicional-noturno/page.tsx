@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogFigure } from "@/components/BlogFigure";
 import { CalculatorPageLayout } from "@/components/CalculatorPageLayout";
 import { NightShiftCalculator } from "@/components/calculators/NightShiftCalculator";
 import { nightShiftPage as meta } from "@/data/calculators";
@@ -73,6 +74,14 @@ export default function Page() {
         <p>Das 20:00 às 06:00: o período noturno é 21:00–05:00 = 8 horas, sem hora reduzida.</p>
         <p>Com hora de R$ 10,00 e 25%: 8 × R$ 10,00 × 25% = <strong>R$ 20,00</strong>.</p>
       </div>
+
+            <BlogFigure
+        src="/ilustracoes/adicional-noturno.svg"
+        alt="Turno das 18:00 às 02:00 com o horário noturno das 22h às 5h destacado: 4 horas diurnas e 4 horas noturnas, que valem cerca de 4h34 com a hora reduzida"
+        caption="Só a parte do turno entre 22h e 5h é noturna; com a hora de 52min30s, 4 horas de relógio valem cerca de 4h34."
+        width={1200}
+        height={470}
+      />
 
       <h2>Erros comuns e limitações</h2>
       <ul>

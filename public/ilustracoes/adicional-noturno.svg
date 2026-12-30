@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+  <rect width="1200" height="470" fill="#f3f6f4"/>
+  <text x="100" y="70" font-size="30" font-weight="700" fill="#10231b">Turno das 18:00 às 02:00: quanto é noturno?</text>
+  <rect x="433.3333333333333" y="105" width="583.3333333333333" height="175" rx="14" fill="#e3f3ea"/>
+  <text x="725" y="135" font-size="22" font-weight="700" fill="#0b7350" text-anchor="middle">horário noturno: 22h às 5h</text>
+  <rect x="100" y="160" width="329.3333333333333" height="90" rx="12" fill="#ffffff" stroke="#c5d1ca" stroke-width="2"/>
+  <text x="266.66666666666663" y="215" font-size="26" font-weight="700" fill="#33443c" text-anchor="middle">4h diurnas</text>
+  <rect x="433.3333333333333" y="160" width="333.3333333333333" height="90" rx="12" fill="#0b7350"/>
+  <text x="600" y="215" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">4h noturnas</text>
+  <text x="100" y="312" font-size="22" font-weight="500" fill="#5a6a62" text-anchor="middle">18:00</text>
+  <text x="433.3333333333333" y="312" font-size="22" font-weight="500" fill="#5a6a62" text-anchor="middle">22:00</text>
+  <text x="766.6666666666666" y="312" font-size="22" font-weight="500" fill="#5a6a62" text-anchor="middle">02:00</text>
+  <text x="1016.6666666666666" y="312" font-size="22" font-weight="500" fill="#5a6a62" text-anchor="middle">05:00</text>
+  <rect x="100" y="355" width="1000" height="80" rx="12" fill="#e3f3ea" stroke="#0b7350" stroke-width="2"/>
+  <text x="600" y="406" font-size="28" font-weight="700" fill="#0b7350" text-anchor="middle">4h de relógio × 8/7 ≈ 4h34 noturnas (hora de 52min30s)</text>
+</svg>

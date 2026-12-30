@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogFigure } from "@/components/BlogFigure";
 import { CalculatorPageLayout } from "@/components/CalculatorPageLayout";
 import { WorkedHoursCalculator } from "@/components/calculators/WorkedHoursCalculator";
 import { workedHoursPage as meta } from "@/data/calculators";
@@ -53,6 +54,14 @@ export default function Page() {
         <p><strong>Exemplo 3 — semana</strong></p>
         <p>Segunda a sexta com 8h48 por dia: 5 × 8h48 = 40h240min = <strong>44h00</strong> na semana.</p>
       </div>
+
+            <BlogFigure
+        src="/ilustracoes/horas-trabalhadas.svg"
+        alt="Linha do tempo de um dia de trabalho: 4 horas das 08:00 às 12:00, almoço de 1 hora até as 13:00 e mais 4 horas até as 17:00, totalizando 8 horas trabalhadas"
+        caption="Das 08:00 às 17:00 são 9 horas no local; sem a hora de almoço, ficam 8 horas trabalhadas."
+        width={1200}
+        height={440}
+      />
 
       <h2>Intervalo: o que diz a CLT</h2>
       <p>

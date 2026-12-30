@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+  <rect width="1200" height="430" fill="#f3f6f4"/>
+  <text x="100" y="70" font-size="30" font-weight="700" fill="#10231b">Das 22:00 às 06:00, passando da meia-noite</text>
+  <rect x="100" y="115" width="244" height="100" rx="12" fill="#075c40"/>
+  <text x="222" y="175" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">2h00</text>
+  <rect x="356" y="115" width="744" height="100" rx="12" fill="#0b7350"/>
+  <text x="728" y="175" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">6h00</text>
+  <line x1="350" y1="100" x2="350" y2="232" stroke="#b4332a" stroke-width="3"/>
+  <text x="350" y="260" font-size="22" font-weight="700" fill="#b4332a" text-anchor="middle">meia-noite</text>
+  <text x="100" y="260" font-size="22" font-weight="500" fill="#5a6a62" text-anchor="middle">22:00</text>
+  <text x="1100" y="260" font-size="22" font-weight="500" fill="#5a6a62" text-anchor="middle">06:00</text>
+  <rect x="100" y="310" width="1000" height="80" rx="12" fill="#e3f3ea" stroke="#0b7350" stroke-width="2"/>
+  <text x="600" y="361" font-size="30" font-weight="700" fill="#0b7350" text-anchor="middle">2h até a meia-noite + 6h depois = 8h</text>
+</svg>
