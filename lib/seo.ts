@@ -76,10 +76,13 @@ export function webApplicationJsonLd(opts: { name: string; description: string; 
     description: opts.description,
     url: absoluteUrl(opts.path),
     applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Qualquer (navegador web)",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
     inLanguage: siteConfig.language,
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+    author: { "@type": "Person", name: siteConfig.author.name, url: absoluteUrl(siteConfig.author.url) },
+    publisher: { "@id": ORG_ID },
   };
 }
 

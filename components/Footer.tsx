@@ -11,6 +11,11 @@ export function Footer() {
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <nav aria-label="Institucional">
           <ul className="flex flex-wrap gap-x-6 gap-y-3">
+            <li>
+              <Link href="/blog" className={linkCls}>
+                Blog
+              </Link>
+            </li>
             {legalLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={linkCls}>

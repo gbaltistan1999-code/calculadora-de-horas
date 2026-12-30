@@ -3,10 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { BlogFigure } from "@/components/BlogFigure";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Breadcrumbs, breadcrumbTrail } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { formatPostDate, getAllPosts, getPost, postPath } from "@/lib/blog";
-import { articleJsonLd, buildMetadata } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { calculatorLinks, siteConfig } from "@/lib/site-config";
 
 export const dynamicParams = false;
@@ -36,24 +36,26 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     .map((h) => calculatorLinks.find((l) => l.href === h))
     .filter((l): l is (typeof calculatorLinks)[number] => !!l);
   const { Content } = post;
+  const crumbs = [
+    { name: "Blog", path: "/blog" },
+    { name: post.title, path },
+  ];
 
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6">
-      <Breadcrumbs
-        items={[
-          { name: "Blog", path: "/blog" },
-          { name: post.title, path },
-        ]}
-      />
+      <Breadcrumbs items={crumbs} withSchema={false} />
       <JsonLd
-        data={articleJsonLd({
-          title: post.title,
-          description: post.description,
-          path,
-          published: post.published,
-          updated: post.updated,
-          image: post.cover.src,
-        })}
+        data={[
+          articleJsonLd({
+            title: post.title,
+            description: post.description,
+            path,
+            published: post.published,
+            updated: post.updated,
+            image: post.cover.src,
+          }),
+          breadcrumbJsonLd(breadcrumbTrail(crumbs)),
+        ]}
       />
       <header className="mb-8 mt-5">
         <h1 className="text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">{post.title}</h1>
@@ -90,7 +92,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {related.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="group inline-flex items-center gap-1.5 font-medium text-accent hover:text-accent-dark">
-                  {l.label}
+                  {l.name}
                   <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <span className="block text-sm text-stone-muted">{l.description}</span>

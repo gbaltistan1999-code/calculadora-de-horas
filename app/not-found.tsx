@@ -26,7 +26,7 @@ export default function NotFound() {
         {calculatorLinks.map((l) => (
           <li key={l.href}>
             <Link href={l.href} className="text-accent underline underline-offset-4 hover:text-accent-dark">
-              Calculadora de {l.label.toLowerCase()}
+              {l.name}
             </Link>
           </li>
         ))}

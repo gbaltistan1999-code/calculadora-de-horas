@@ -6,12 +6,13 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { homeFaqs } from "@/data/home";
 import { formatPostDate, getAllPosts, postPath } from "@/lib/blog";
-import { buildMetadata, organizationJsonLd, webApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { buildMetadata, faqJsonLd, webApplicationJsonLd } from "@/lib/seo";
+import { legalSources } from "@/data/legal-sources";
 import { calculatorLinks, siteConfig } from "@/lib/site-config";
 
-const TITLE = "Calculadora de Horas: Somar e Subtrair Horas e Minutos";
+const TITLE = "Calculadora de Horas: Somar, Subtrair e Horas Trabalhadas";
 const DESCRIPTION =
-  "Calculadora de horas grátis: some e subtraia horas, calcule horas trabalhadas, a diferença entre horários e a folha de ponto da semana. Sem cadastro.";
+  "Some e subtraia horas e minutos sem erro de base 60, calcule horas trabalhadas, intervalo e folha de ponto semanal grátis e sem cadastro.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/" });
 
@@ -53,25 +54,25 @@ export default function HomePage() {
     <>
       <JsonLd
         data={[
-          organizationJsonLd(),
-          websiteJsonLd(),
           webApplicationJsonLd({ name: "Calculadora de Horas", description: DESCRIPTION, path: "/" }),
+          // Same array as the visible FAQ below.
+          faqJsonLd(homeFaqs),
         ]}
       />
       <div>
-      <div className="mx-auto max-w-5xl px-4 pt-10 sm:px-6 sm:pt-14">
-        <header className="mx-auto mb-8 max-w-3xl text-center">
+      <div className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 sm:pt-14">
+        <header className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
           <p className="num inline-block rounded-full border border-accent/40 bg-accent-soft px-3 py-1 text-xs font-semibold tracking-[0.12em] text-accent">
             GRÁTIS · RÁPIDA · SEM CADASTRO
           </p>
-          <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-charcoal sm:text-6xl">
-            Calculadora de Horas <span className="text-accent">sem erro de base 60</span>
+          <h1 className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-charcoal sm:mt-5 sm:text-5xl">
+            Calculadora de Horas: Somar, Subtrair e Calcular Horas Trabalhadas
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-charcoal-soft">
-            Some e subtraia horas e minutos, calcule as horas trabalhadas no dia, a diferença entre dois horários ou a
-            folha de ponto da semana — sem erro de base 60.
+          <p className="mt-4 text-base leading-relaxed text-charcoal-soft sm:mt-5 sm:text-lg">
+            <strong className="text-accent">Sem erro de base 60:</strong> some e subtraia horas e minutos, calcule as
+            horas trabalhadas com intervalo, a diferença entre dois horários ou a folha de ponto da semana.
           </p>
-          <p className="mt-2 text-sm text-stone-muted">
+          <p className="mt-2 hidden text-sm text-stone-muted sm:block">
             Feita para quem confere o cartão de ponto, freelancers que cobram por hora, RH e estudantes.
           </p>
         </header>
@@ -275,27 +276,11 @@ export default function HomePage() {
             </li>
           </ol>
 
-          <h2>Por que a calculadora comum erra a soma de horas</h2>
+          <h2>Por que somar horas pede cuidado</h2>
           <p>
-            A calculadora do celular trabalha em <strong>base 10</strong>: cada casa vale 10 vezes a anterior. O tempo,
-            porém, é contado em <strong>base 60</strong>: uma hora tem 60 minutos, não 100. Quando você digita horas
-            como se fossem números decimais, o resultado sai errado.
-          </p>
-          <div className="example">
-            <p>
-              <strong>Exemplo:</strong> 7h20 + 1h50.
-            </p>
-            <p>
-              Na calculadora comum: 7,20 + 1,50 = <strong>8,70</strong> — um valor que não existe em horas, porque não
-              há “70 minutos” em uma hora.
-            </p>
-            <p>
-              Correto: 7h + 1h = 8h e 20 min + 50 min = 70 min = 1h10. Total: <strong>9h10</strong>.
-            </p>
-          </div>
-          <p>
-            Por isso esta calculadora converte tudo em minutos, faz a conta com números inteiros e só no final volta a
-            mostrar horas e minutos. Assim não há erros de arredondamento.
+            Como mostram os cartões acima, a calculadora comum conta em base 10, e o tempo conta em base 60. Por isso
+            esta ferramenta converte tudo em minutos, faz a conta com números inteiros e só no final volta a mostrar
+            horas e minutos, sem erros de arredondamento. Se preferir fazer a conta no papel, siga os passos abaixo.
           </p>
 
           <h2>Como somar horas manualmente</h2>
@@ -367,21 +352,21 @@ export default function HomePage() {
               </tr>
             </thead>
             <tbody>
-              <tr><td>7h15</td><td>7 + 15 ÷ 60</td><td>7,25</td></tr>
-              <tr><td>7h20</td><td>7 + 20 ÷ 60</td><td>≈ 7,33</td></tr>
-              <tr><td>7h30</td><td>7 + 30 ÷ 60</td><td>7,5</td></tr>
-              <tr><td>7h45</td><td>7 + 45 ÷ 60</td><td>7,75</td></tr>
+              <tr><td>6h15</td><td>6 + 15 ÷ 60</td><td>6,25</td></tr>
+              <tr><td>6h40</td><td>6 + 40 ÷ 60</td><td>≈ 6,67</td></tr>
+              <tr><td>8h10</td><td>8 + 10 ÷ 60</td><td>≈ 8,17</td></tr>
+              <tr><td>8h45</td><td>8 + 45 ÷ 60</td><td>8,75</td></tr>
             </tbody>
           </table>
           <div className="example">
             <p>
-              <strong>Pagamento por hora:</strong> 9h10 trabalhadas a R$ 25,00 a hora.
+              <strong>Pagamento por hora:</strong> 6h40 trabalhadas a R$ 30,00 a hora.
             </p>
             <p>
-              9h10 = 9 + 10 ÷ 60 ≈ 9,1667 h. Valor: 9,1667 × R$ 25,00 = <strong>R$ 229,17</strong>.
+              6h40 = 6 + 40 ÷ 60 ≈ 6,6667 h. Valor: 6,6667 × R$ 30,00 = <strong>R$ 200,00</strong>.
             </p>
             <p>
-              Se você multiplicasse 9,10 × 25, chegaria a R$ 227,50 — um erro de R$ 1,67 só nessa conta.
+              Se você multiplicasse 6,40 × 30, chegaria a R$ 192,00 — R$ 8,00 a menos só nessa conta.
             </p>
           </div>
           <p>
@@ -439,7 +424,7 @@ export default function HomePage() {
             </tbody>
           </table>
           <p>
-            Com a Emenda Constitucional nº 141/2026, o limite da jornada normal cai de 44 para 42 e depois para 40 horas
+            Com a <a href={legalSources.ec141.url} target="_blank" rel="noopener noreferrer">Emenda Constitucional nº 141/2026</a>, o limite da jornada normal cai de 44 para 42 e depois para 40 horas
             semanais; por isso as linhas de 42 e 40 horas ajudam a comparar o antes e o depois. Na escala 12x36, o total
             semanal muda conforme o número de plantões que caem em cada semana.
           </p>
@@ -452,7 +437,7 @@ export default function HomePage() {
             </p>
           </div>
           <p>
-            Os intervalos da tabela seguem a regra geral da CLT (art. 71): pelo menos 1 hora para jornadas acima de 6
+            Os intervalos da tabela seguem a regra geral da <a href={legalSources.clt.url} target="_blank" rel="noopener noreferrer">CLT (art. 71)</a>: pelo menos 1 hora para jornadas acima de 6
             horas e 15 minutos para jornadas entre 4 e 6 horas. Convenções coletivas e contratos podem prever horários
             diferentes; confira sempre a sua escala.
           </p>
@@ -519,7 +504,7 @@ export default function HomePage() {
           </p>
         </section>
 
-        <Faq items={homeFaqs} />
+        <Faq items={homeFaqs} withSchema={false} />
 
         <section aria-labelledby="outras-calculadoras" className="mt-14">
           <h2 id="outras-calculadoras" className="text-2xl font-bold tracking-tight text-charcoal">
@@ -535,7 +520,7 @@ export default function HomePage() {
                 >
                   <span>
                     <span className="block font-semibold text-charcoal group-hover:text-accent">
-                      Calculadora de {l.label.toLowerCase()}
+                      {l.name}
                     </span>
                     <span className="mt-1 block text-sm text-stone-muted">{l.description}</span>
                   </span>

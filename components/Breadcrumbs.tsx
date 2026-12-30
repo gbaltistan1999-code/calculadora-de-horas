@@ -3,9 +3,14 @@ import { ChevronRight } from "lucide-react";
 import { breadcrumbJsonLd, type Crumb } from "@/lib/seo";
 import { JsonLd } from "./JsonLd";
 
+export function breadcrumbTrail(items: Crumb[]): Crumb[] {
+  return [{ name: "Início", path: "/" }, ...items];
+}
+
 /** Visible breadcrumb + matching BreadcrumbList structured data. */
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
-  const all: Crumb[] = [{ name: "Início", path: "/" }, ...items];
+/** withSchema=false when the page puts the BreadcrumbList in its own @graph (use breadcrumbTrail). */
+export function Breadcrumbs({ items, withSchema = true }: { items: Crumb[]; withSchema?: boolean }) {
+  const all = breadcrumbTrail(items);
   return (
     <>
       <nav aria-label="Trilha de navegação" className="text-sm text-stone-muted">
@@ -31,7 +36,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           })}
         </ol>
       </nav>
-      <JsonLd data={breadcrumbJsonLd(all)} />
+      {withSchema && <JsonLd data={breadcrumbJsonLd(all)} />}
     </>
   );
 }

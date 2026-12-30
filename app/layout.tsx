@@ -4,6 +4,8 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
+import { JsonLd } from "@/components/JsonLd";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -38,6 +40,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
+        {/* Site identity on every page; each page adds its own @graph (WebApplication, BlogPosting...). */}
+        <JsonLd data={[websiteJsonLd(), organizationJsonLd()]} />
         <a
           href="#conteudo"
           className="sr-only z-[60] rounded-md bg-charcoal px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

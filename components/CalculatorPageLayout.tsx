@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { getAllPosts, postPath } from "@/lib/blog";
 import { calculatorLinks } from "@/lib/site-config";
-import { webApplicationJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, webApplicationJsonLd } from "@/lib/seo";
 import { legalSources, type LegalSourceKey } from "@/data/legal-sources";
 import type { CalculatorPageMeta } from "@/types";
-import { Breadcrumbs } from "./Breadcrumbs";
+import { Breadcrumbs, breadcrumbTrail } from "./Breadcrumbs";
 import { Faq } from "./Faq";
 import { JsonLd } from "./JsonLd";
 
@@ -35,11 +35,18 @@ export function CalculatorPageLayout({
     .filter((l): l is (typeof calculatorLinks)[number] => !!l);
   // Posts that list this calculator as related (newest first), so each new post links itself in.
   const articles = getAllPosts().filter((p) => p.related.includes(meta.path));
+  const crumbs = [{ name: meta.shortName, path: meta.path }];
 
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6">
-      <Breadcrumbs items={[{ name: meta.shortName, path: meta.path }]} />
-      <JsonLd data={webApplicationJsonLd({ name: meta.h1, description: meta.description, path: meta.path })} />
+      <Breadcrumbs items={crumbs} withSchema={false} />
+      <JsonLd
+        data={[
+          webApplicationJsonLd({ name: meta.h1, description: meta.description, path: meta.path }),
+          breadcrumbJsonLd(breadcrumbTrail(crumbs)),
+          ...(meta.faqs.length > 0 ? [faqJsonLd(meta.faqs)] : []),
+        ]}
+      />
 
       <header className="mb-6 mt-5">
         <h1 className="text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">{meta.h1}</h1>
@@ -89,7 +96,7 @@ export function CalculatorPageLayout({
         </section>
       )}
 
-      <Faq items={meta.faqs} />
+      <Faq items={meta.faqs} withSchema={false} />
 
       <section aria-labelledby="relacionadas" className="mt-12">
         <h2 id="relacionadas" className="text-2xl font-bold tracking-tight text-charcoal">
@@ -111,7 +118,7 @@ export function CalculatorPageLayout({
                 href={l.href}
                 className="group flex h-full flex-col rounded-xl border border-sand-200 bg-paper p-4 hover:border-accent"
               >
-                <span className="font-semibold text-charcoal group-hover:text-accent">Calculadora de {l.label.toLowerCase()}</span>
+                <span className="font-semibold text-charcoal group-hover:text-accent">{l.name}</span>
                 <span className="mt-1 text-sm text-stone-muted">{l.description}</span>
               </Link>
             </li>

@@ -14,7 +14,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "Como subtrair horas quando os minutos não dão?",
     answer:
-      "Pegue 1 hora emprestada e transforme em 60 minutos. Exemplo: 8h15 − 2h40 → 7 horas e 75 minutos − 2h40 → 5h35. O passo com 75 minutos é só um rascunho, não um resultado.",
+      "Pegue 1 hora emprestada e transforme em 60 minutos. Exemplo: 9h10 − 3h25 → 8 horas e 70 minutos − 3h25 → 5h45. O passo com 70 minutos é só um rascunho, não um resultado.",
   },
   {
     question: "Como calcular as horas trabalhadas com intervalo de almoço?",

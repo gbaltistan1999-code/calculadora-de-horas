@@ -44,46 +44,55 @@ export const siteConfig = {
   },
 } as const;
 
-export type NavLink = { href: string; label: string; description: string };
+/** label: short menu text; name: the full tool name used in link cards. */
+export type NavLink = { href: string; label: string; name: string; description: string };
 
 export const calculatorLinks: NavLink[] = [
   {
     href: "/horas-trabalhadas",
+    name: "Calculadora de horas trabalhadas",
     label: "Horas trabalhadas",
     description: "Entrada, saída e intervalo, com total diário e semanal.",
   },
   {
     href: "/calculadora-de-ponto",
+    name: "Calculadora de ponto",
     label: "Calculadora de ponto",
     description: "Quatro batidas por dia, saldo da semana e tolerância de 10 minutos.",
   },
   {
     href: "/horas-extras",
+    name: "Calculadora de horas extras",
     label: "Horas extras",
     description: "Valor das horas extras com percentual configurável.",
   },
   {
     href: "/banco-de-horas",
+    name: "Calculadora de banco de horas",
     label: "Banco de horas",
     description: "Saldo positivo ou negativo entre horas previstas e trabalhadas.",
   },
   {
     href: "/adicional-noturno",
+    name: "Calculadora de adicional noturno",
     label: "Adicional noturno",
     description: "Hora noturna reduzida e adicional sobre a hora diurna.",
   },
   {
     href: "/converter-hora-decimal",
+    name: "Conversor de hora decimal",
     label: "Converter hora decimal",
     description: "Transforme hh:mm em decimal e decimal em hh:mm.",
   },
   {
     href: "/diferenca-entre-horarios",
+    name: "Calculadora de diferença entre horários",
     label: "Diferença entre horários",
     description: "Tempo entre dois horários, inclusive após a meia-noite.",
   },
   {
     href: "/calculadora-de-minutos",
+    name: "Calculadora de minutos",
     label: "Minutos",
     description: "Converta minutos em horas, horas em minutos e some tempos.",
   },
