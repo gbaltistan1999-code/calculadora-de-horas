@@ -63,6 +63,23 @@ export default function Page() {
         height={440}
       />
 
+      <h2>Tempo decorrido, horas trabalhadas e horas pagas</h2>
+      <p>
+        São três números diferentes, e é comum confundi-los. O <strong>tempo decorrido</strong> vai da entrada à
+        saída. As <strong>horas trabalhadas</strong> são esse tempo menos o intervalo de descanso, que não entra na
+        jornada. As <strong>horas pagas</strong> dependem das regras de remuneração: a hora extra, por exemplo, vale
+        mais que a hora normal.
+      </p>
+      <div className="example">
+        <p><strong>Exemplo: entrada 08:00, saída 18:00, intervalo de 1h, jornada de 8h e hora de R$ 10,00</strong></p>
+        <p>Tempo decorrido: 18:00 − 08:00 = <strong>10h</strong>.</p>
+        <p>Horas trabalhadas: 10h − 1h de intervalo = <strong>9h</strong>.</p>
+        <p>
+          Horas pagas: 8h normais + 1h extra com adicional de 50%. A hora extra vale R$ 15,00, então o dia rende 8 ×
+          R$ 10,00 + R$ 15,00 = <strong>R$ 95,00</strong>, o equivalente a 9,5 horas normais.
+        </p>
+      </div>
+
       <h2>Intervalo: o que diz a CLT</h2>
       <p>
         Pelo art. 71 da CLT, em trabalho contínuo com mais de 6 horas é obrigatório um intervalo para repouso ou

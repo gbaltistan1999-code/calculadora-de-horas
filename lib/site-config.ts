@@ -32,7 +32,7 @@ export const siteConfig = {
    * lastmod only while it stays accurate.
    */
   modified: {
-    home: "2026-12-31",
+    home: "2027-01-02",
     calculators: "2026-11-25",
     legal: "2026-11-25",
     /** Pages whose content changed after the dates above. */
@@ -42,7 +42,7 @@ export const siteConfig = {
       "/converter-hora-decimal": "2026-12-31",
       "/contato": "2026-12-31",
       "/calculadora-de-ponto": "2026-12-24",
-      "/horas-trabalhadas": "2026-12-24",
+      "/horas-trabalhadas": "2027-01-02",
     } as Record<string, string>,
   },
 } as const;

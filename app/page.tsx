@@ -11,9 +11,9 @@ import { buildMetadata, faqJsonLd, webApplicationJsonLd } from "@/lib/seo";
 import { legalSources } from "@/data/legal-sources";
 import { calculatorLinks, siteConfig } from "@/lib/site-config";
 
-const TITLE = "Calculadora de Horas: Somar, Subtrair e Horas Trabalhadas";
+const TITLE = "Calculadora de Horas: Somar e Subtrair Horas e Minutos";
 const DESCRIPTION =
-  "Some e subtraia horas e minutos sem erro de base 60, calcule horas trabalhadas, intervalo e folha de ponto semanal grátis e sem cadastro.";
+  "Some e subtraia horas e minutos sem errar a base 60. Veja o total em horas, minutos e hora decimal. Grátis e sem cadastro.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/" });
 
@@ -77,7 +77,7 @@ export default function HomePage() {
             GRÁTIS · RÁPIDA · SEM CADASTRO
           </p>
           <h1 className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-charcoal sm:mt-5 sm:text-5xl">
-            Calculadora de Horas: Somar, Subtrair e Calcular Horas Trabalhadas
+            Calculadora de Horas: Somar e Subtrair Horas e Minutos
           </h1>
           <p className="mt-4 text-base leading-relaxed text-charcoal-soft sm:mt-5 sm:text-lg">
             <strong className="text-accent">Sem erro de base 60:</strong> some e subtraia horas e minutos, calcule as
